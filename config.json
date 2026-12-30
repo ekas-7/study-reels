@@ -3,7 +3,8 @@
   "partner": "hana",
   "voices": "anime",
   "say_as": {},
-  "max_seconds": 75,
+  "series_bars": false,
+  "max_seconds": 50,
   "music_volume": 0.09,
   "voice_sets": {
     "anime": {"lead": {"voice": "jf_nezumi", "pitch": 1, "speed": 1.12}, "partner": {"voice": "jf_alpha", "pitch": 1.5, "speed": 1.2}},

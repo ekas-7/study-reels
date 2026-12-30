@@ -319,7 +319,7 @@ def build(work, script, reel, voice, config, total):
         "DURATION": f"{duration:.2f}", "CARDS": "\n".join(cards), "CARD_JS": "\n".join(card_js), "CAPS": "\n".join(caps),
         "CAP_JS": "\n".join(cap_js), "HOST_IMGS": "".join(rigs), "HOST_JS": "\n".join(moves),
         "TITLE": esc(reel["title"]), "CREDIT": esc(f'{int(rid) if rid.isdigit() else rid} of {total}'),
-        "BARS": "".join(f'<i class="{"on" if x["id"] == rid else "done" if done else ""}"></i>'
+        "BARS": "" if not config.get("series_bars") else "".join(f'<i class="{"on" if x["id"] == rid else "done" if done else ""}"></i>'
                         for x, done in zip(script["reels"], [y["id"] < rid for y in script["reels"]])),
         "MUSIC": str(config["music_volume"]),
         "POPS": "\n".join(f'<audio id="pop-{i}" src="assets/pop.wav" data-start="{max(0, p):.3f}" data-duration="0.14" data-volume="0.22" data-track-index="5"></audio>' for i, p in enumerate(pops)),

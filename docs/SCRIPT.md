@@ -13,7 +13,8 @@
 ```
 
 `host`, `partner` and `voices` are optional and can also be set inside one reel. Without them, `config.json` decides.
-Reel ids are two digits, in order: the bars at the top of the video count them.
+Reel ids are two digits, in order. `"series_bars": true` in `config.json` shows bars at the top of the video that count them; it is off, because
+a new viewer should not feel they missed something.
 
 ## Beats
 

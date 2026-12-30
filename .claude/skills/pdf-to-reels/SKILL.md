@@ -28,8 +28,10 @@ Words the extractor says it missed go under `"page-<n>"`.
       {"id": "01", "title": "...", "beats": [
         {"who": "partner", "say": "...", "mood": "happy", "card": {"type": "title", "text": "..."}, "covers": ["p1-u1"]}]}]}
 
-**Reels.** One idea each, 25 to 60 seconds, 60 to 150 spoken words. Use as many reels as the notes need; never drop a point
-to save one. Each must make sense alone. Order them as a series.
+**Reels.** One question each, fully answered, in 30 to 45 seconds and 70 to 115 spoken words. Use as many reels as the notes need; never drop a point
+to save one. Most viewers meet a reel at
+random, so each is complete: re-explain in one short line any idea it needs, and never mention another reel, a part number or "next".
+The order of the series belongs in the post, not in the video.
 
 **Two speakers.** The `lead` knows the topic and explains. The `partner` is a keen student: she overreacts, asks what the viewer is
 wondering, and says the common mistake out loud so the lead can correct it. Open with the partner, let her cut in every 2 or 3 beats,
@@ -38,7 +40,8 @@ beat, and never goes in `covers`. Use the lead alone (leave out `who`) only if t
 Hosts and voices come from `config.json`; set `host`, `partner` or `voices` in the script only when the person asks.
 
 **Beats.** One or two short sentences, up to 28 words. The first is the hook: a question, a surprising fact or a mistake people make,
-never "in this video". Last beat: the one thing to remember, or what the next reel answers.
+never "in this video". Last beat: the payoff, a takeaway or a joke
+that answers the hook, so the reel loops well.
 
 **Tone.** Warm, quick, a bit playful, like a clever friend before an exam. Explain, with a concrete example where the note
 is abstract. No filler, no emoji. Never add a fact that is not in the notes unless it is common knowledge needed to explain one, and
@@ -74,7 +77,7 @@ nothing twisted by the shortening? Fix what you find.
 
 ## 5. Build and look
 `./reels build <name>`, then `./reels look <name> 01` for each reel, and read the PNGs. Look for cards too full, wrong mood,
-reveals out of step. A reel over 75 seconds: split it.
+reveals out of step. A reel over 50 seconds: split it.
 
 ## 6. Render and verify
 `./reels make <name>` (or with ids for only some reels), then `./reels verify <name>`, which listens to the finished files.
