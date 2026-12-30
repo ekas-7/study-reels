@@ -69,11 +69,11 @@ To see it work without writing anything, run the included example:
 ## Before you publish
 
 - **100% covered means every point is present, not that every explanation is right.** Read the script or watch the reel first.
-- **Some sprites are fan art:** `yor`, `shinobu`, `hinata`, `maki`, `mitsuri` and `annie` belong to their publishers, and the art comes
-  from [waifu-desk](https://github.com/ekas-7/waifu-desk), which is non-commercial. Do not monetise reels made with them, and take their
-  folders out of `host/characters/` before making this repo public. The same goes for `jeanne`, who looks like a *Fate/Grand Order*
-  character, and for `momo` until you have confirmed where her design comes from.
-- **Check the two default hosts too.** `midori` and `hana` were made with an image generator. Make sure its terms allow your use and that
-  neither looks too much like an existing character. See [Characters](docs/CHARACTERS.md).
+- **Some sprites are fan art, for non-commercial use only.** `yor`, `shinobu`, `hinata`, `maki`, `mitsuri` and `annie` are characters
+  that belong to their publishers. This project is not affiliated with or endorsed by them. The art comes from
+  [waifu-desk](https://github.com/ekas-7/waifu-desk), which is non-commercial. `jeanne` looks like a *Fate/Grand Order* character, so
+  treat her the same way, and `momo` too, because where her design comes from is not confirmed. Do not monetise reels made with any of them.
+- **Check the two default hosts too.** `midori` and `hana` were made with an image generator. Before you use them, make sure its terms
+  allow it and that neither looks too much like an existing character. See [Characters](docs/CHARACTERS.md).
 - The voices are synthetic Kokoro voices, not copies of any actress. Instagram, YouTube and TikTok each have rules on labelling
   AI-made content; check them.
