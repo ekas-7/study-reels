@@ -131,7 +131,7 @@ def listen(work, script):
             return reel["id"], None, f"{path} does not exist"
         built = json.loads((work / "reels" / reel["id"] / "timeline.json").read_text())
         spoken_now = [b["say"] for b in reel["beats"]]
-        if [b["say"] for b in built["beats"]] != spoken_now or [b["card"] for b in built["beats"]] != [b.get("card", {}) for b in reel["beats"]]:
+        if [b["say"] for b in built["beats"]] != spoken_now or [(b["card"], b.get("who", "lead")) for b in built["beats"]] != [(b.get("card", {}), b.get("who", "lead")) for b in reel["beats"]]:
             return reel["id"], None, "was rendered from an older script: build and render it again"
         if path.stat().st_mtime < (work / "reels" / reel["id"] / "timeline.json").stat().st_mtime:
             return reel["id"], None, "is older than its build: render it again"

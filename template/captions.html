@@ -11,8 +11,8 @@
   <script>
     const tl = gsap.timeline({ paused: true });
     // The word being spoken gets the highlight.
-    function say(id, a, b) {
-      tl.set(id, { backgroundColor: "{{ACCENT}}", color: "#ffffff" }, a);
+    function say(accent, id, a, b) {
+      tl.set(id, { backgroundColor: accent, color: "#ffffff" }, a);
       tl.set(id, { backgroundColor: "rgba(0,0,0,0)", color: "{{INK}}" }, Math.max(a + 0.08, b));
     }
     {{CAP_JS}}

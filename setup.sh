@@ -12,4 +12,9 @@ if [ ! -x "$HOME/.claude/annie-desktop/tts/.venv-mlx/bin/python" ] && [ ! -x .ve
   uv pip install --python .venv-voice/bin/python mlx-audio==0.6.10 "misaki[en]==0.9.4" soundfile \
     "en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
 fi
-echo "Ready."
+# These are not installed here, only checked.
+[ "$(node -p 'process.versions.node.split(".")[0]' 2>/dev/null || echo 0)" -ge 22 ] || echo "MISSING Node.js 22 or newer: brew install node"
+[ -f "$HOME/.claude/skills/hyperframes/scripts/plugin-cli.mjs" ] || echo "MISSING the HyperFrames skill: npx hyperframes skills update"
+command -v whisper-cli >/dev/null || echo "MISSING whisper-cli, needed by ./reels verify: brew install whisper-cpp"
+[ -f "$HOME/.cache/hyperframes/whisper/models/ggml-small.en.bin" ] || echo "MISSING the whisper small.en model, needed by ./reels verify: see docs/SETUP.md"
+echo "Done. Anything marked MISSING above still needs installing."

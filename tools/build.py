@@ -6,7 +6,7 @@ import html, json, pathlib, re, shutil, subprocess, sys, wave
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-RATE, GAP, LEAD, TAIL = 24000, .26, .12, .9
+RATE, GAP, REPLY_GAP, LEAD, TAIL = 24000, .26, .14, .12, .9  # A reply comes in faster than the next thought.
 MOODS = ["thinking", "working", "worried", "sleepy", "patted"]
 esc = lambda s: html.escape(str(s), quote=True)
 
@@ -138,7 +138,7 @@ def pop():
 
 # ---------- host ----------
 
-def host_frames(who, out):
+def host_frames(who, out, rig):
     """Enlarge the frames once with a clean filter; keep them for later reels."""
     src = next(iter(sorted((ROOT / "host/characters" / who).glob("*/idle-1.webp"))), pathlib.Path("none")).parent
     cache = ROOT / "work/.host" / who
@@ -155,25 +155,40 @@ def host_frames(who, out):
         sys.exit("ffmpeg could not enlarge the host frames")
     names = ["idle-1", "idle-2", "happy-1"] + [f"{m}-1" for m in MOODS]
     for n in names:
-        shutil.copy(cache / f"{n}.png", out / f"host-{n}.png")
+        shutil.copy(cache / f"{n}.png", out / f"{rig}-{n}.png")
     return names
 
 
-def host_script(beats, mouth, flap):
+def rig_html(rig, names, m, first):
+    """One host: a stack of poses, plus the two mouth patches."""
+    imgs = "".join(f'<img id="{rig}-pose-{x}" class="pose" src="assets/{rig}-{x}.png" alt="">' for x in names)
+    if m:
+        clip = f'clip-path:ellipse({m["rx"]}px {m["ry"]}px at {m["x"]}px {m["y"]}px)'
+        clip2 = f'clip-path:ellipse({m["rx"]}px {m["ry"]}px at {m["x"] - m["dx"]}px {m["y"] - m["dy"]}px)'
+        imgs += f'<img id="{rig}-mouth-happy-1" class="pose" style="{clip2};left:{m["dx"]}px;top:{m["dy"]}px" src="assets/{rig}-happy-1.png" alt="">'
+        imgs += f'<img id="{rig}-mouth-idle-1" class="pose" style="{clip};left:{-m["dx"]}px;top:{-m["dy"]}px" src="assets/{rig}-idle-1.png" alt="">'
+    return f'<div id="{rig}" class="rig" style="opacity:{int(first)}" data-layout-ignore>{imgs}</div>'
+
+
+def host_script(beats, rig, flap):
     """Which picture is up when: a pose at the start of a beat, then talking; blinks between."""
     js = []
-    show = lambda t, name: js.append(f'pose("{name}",{t:.3f});')
+    show = lambda t, name: js.append(f'pose("{rig}","{name}",{t:.3f});')
     for i, b in enumerate(beats):
+        if b["who"] != rig:
+            continue
+        if i and beats[i - 1]["who"] != rig:
+            js.append(f'swap("{rig}",{b["start"]:.3f});')
         t, end, mood = b["start"], b["end"], b["mood"]
         lean = [-1.1, .9, -.6, 1.2][i % 4]
-        js.append(f"take({t:.3f},{lean});")
+        js.append(f'take("{rig}",{t:.3f},{lean});')
         talk = t
         base = "happy-1" if mood == "happy" else "idle-1"
         if mood in MOODS:
             show(t, f"{mood}-1")
             talk = min(end, t + 1.9) if end - t > 2.8 else end
             if talk < end:
-                js.append(f"take({talk:.3f},{-lean / 2});")
+                js.append(f'take("{rig}",{talk:.3f},{-lean / 2});')
         if talk < end:
             show(talk, base)
             blink = talk + 1.3
@@ -184,7 +199,7 @@ def host_script(beats, mouth, flap):
         # Lips: patch only the mouth from the other frame.
         if flap and talk < end:
             opening, step = ("happy-1", "idle-1") if base == "idle-1" else ("idle-1", "happy-1"), 1 / b["mouth_fps"]
-            patch, last = f"mouth-{opening[0]}", None
+            patch, last = f"{rig}-mouth-{opening[0]}", None
             for k, is_open in enumerate(b["mouth"]):
                 at = b["voice"] + k * step
                 if at < talk:
@@ -209,6 +224,12 @@ def build(work, script, reel, voice, config, total):
     assets.mkdir(parents=True, exist_ok=True)
     (out / "compositions").mkdir(exist_ok=True)
     who = reel.get("host") or script.get("host") or config["host"]
+    cast = {"lead": who, "partner": reel.get("partner") or script.get("partner") or config["partner"]}
+    if not any(b.get("who") == "partner" for b in reel["beats"]):
+        del cast["partner"]
+    for name in cast.values():
+        if name not in config["hosts"]:
+            sys.exit(f"Reel {rid}: no host called {name!r} in config.json")
     theme = config["hosts"][who]
 
     beats, track, t = [], [], LEAD
@@ -216,7 +237,10 @@ def build(work, script, reel, voice, config, total):
         v = json.loads((work / "voice" / f"{k}.json").read_text())
         if v["text"] != b["say"]:
             sys.exit(f"Reel {rid}: the voice is out of date, run voice.py first")
-        beats.append({**b, "start": t if beats else 0, "voice": t, "voice_end": t + v["duration"], "mood": b.get("mood", "idle"),
+        role = b.get("who", "lead")
+        if beats and beats[-1]["who"] != role:
+            t += REPLY_GAP - GAP
+        beats.append({**b, "who": role, "start": t if beats else 0, "voice": t, "voice_end": t + v["duration"], "mood": b.get("mood", "idle"),
                       "words": v["words"], "mouth": v["mouth"], "mouth_fps": v["mouth_fps"], "wav": work / "voice" / f"{k}.wav"})
         t += v["duration"] + GAP
     duration = round(t - GAP + TAIL, 2)
@@ -232,7 +256,6 @@ def build(work, script, reel, voice, config, total):
     write_wav(assets / "music.wav", music(duration, int(re.sub(r"\D", "", rid) or 1)))
     write_wav(assets / "pop.wav", pop())
     shutil.copy(ROOT / "template/gsap.min.js", assets / "gsap.min.js")
-    names = host_frames(who, assets)
 
     # Cards. A beat with no card keeps the previous one up.
     groups, figures = [], []
@@ -280,21 +303,19 @@ def build(work, script, reel, voice, config, total):
                 size = 66 if chars < 20 else 56 if chars < 25 else 46
                 caps.append(f'<div id="cap-{n}" class="clip cap" style="font-size:{size}px" data-start="{s:.3f}" data-duration="{e - s:.3f}" data-track-index="0"><div>{spans}</div></div>')
                 for q, x in enumerate(group):
-                    cap_js.append(f'say("#w{n}-{q}",{b["voice"] + x["start"]:.3f},{b["voice"] + x["end"]:.3f});')
+                    cap_js.append(f'say("{config["hosts"][cast[b["who"]]]["accent"]}","#w{n}-{q}",{b["voice"] + x["start"]:.3f},{b["voice"] + x["end"]:.3f});')
                 n += 1
                 group = []
 
-    m = theme.get("mouth")  # x, y, half width, half height, and the happy frame's offset, in 480 px sprite pixels
-    m = m and dict(zip(("x", "y", "rx", "ry", "dx", "dy"), (round(v * 940 / 480, 1) for v in m)))
-    imgs = "".join(f'<img id="pose-{x}" class="pose" src="assets/host-{x}.png" alt="">' for x in names)
-    if m:
-        clip = f'clip-path:ellipse({m["rx"]}px {m["ry"]}px at {m["x"]}px {m["y"]}px)'
-        clip2 = f'clip-path:ellipse({m["rx"]}px {m["ry"]}px at {m["x"] - m["dx"]}px {m["y"] - m["dy"]}px)'
-        imgs += f'<img id="mouth-happy-1" class="pose" style="{clip2};left:{m["dx"]}px;top:{m["dy"]}px" src="assets/host-happy-1.png" alt="">'
-        imgs += f'<img id="mouth-idle-1" class="pose" style="{clip};left:{-m["dx"]}px;top:{-m["dy"]}px" src="assets/host-idle-1.png" alt="">'
+    rigs, moves = [], []
+    for rig, name in cast.items():
+        m = config["hosts"][name].get("mouth")  # x, y, half width, half height, happy frame's offset, in 480 px sprite pixels
+        m = m and dict(zip(("x", "y", "rx", "ry", "dx", "dy"), (round(v * 940 / 480, 1) for v in m)))
+        rigs.append(rig_html(rig, host_frames(name, assets, rig), m, rig == beats[0]["who"]))
+        moves.append(host_script(beats, rig, bool(m)))
     fill = {
         "DURATION": f"{duration:.2f}", "CARDS": "\n".join(cards), "CARD_JS": "\n".join(card_js), "CAPS": "\n".join(caps),
-        "CAP_JS": "\n".join(cap_js), "HOST_IMGS": imgs, "HOST_JS": host_script(beats, m, bool(m)),
+        "CAP_JS": "\n".join(cap_js), "HOST_IMGS": "".join(rigs), "HOST_JS": "\n".join(moves),
         "TITLE": esc(reel["title"]), "CREDIT": esc(f'{int(rid) if rid.isdigit() else rid} of {total}'),
         "BARS": "".join(f'<i class="{"on" if x["id"] == rid else "done" if done else ""}"></i>'
                         for x, done in zip(script["reels"], [y["id"] < rid for y in script["reels"]])),
@@ -308,10 +329,10 @@ def build(work, script, reel, voice, config, total):
         (out / name).write_text(text)
     (out / "hyperframes.json").write_text(json.dumps({"$schema": "https://hyperframes.heygen.com/schema/hyperframes.json",
         "paths": {"blocks": "compositions", "components": "compositions/components", "assets": "assets"}, "authoringSkill": "hyperframes"}))
-    (out / "timeline.json").write_text(json.dumps({"duration": duration, "host": who, "beats": [
-        {"start": b["start"], "end": b["end"], "say": b["say"], "card": b.get("card", {}), "covers": b.get("covers", [])} for b in beats]}, indent=1))
+    (out / "timeline.json").write_text(json.dumps({"duration": duration, "host": who, "cast": cast, "beats": [
+        {"start": b["start"], "end": b["end"], "who": b["who"], "say": b["say"], "card": b.get("card", {}), "covers": b.get("covers", [])} for b in beats]}, indent=1))
     note = "  LONG: split it" if duration > config["max_seconds"] else ""
-    print(f"reel {rid}: {duration:5.1f}s, {len(beats)} beats, host {who}{note}")
+    print(f"reel {rid}: {duration:5.1f}s, {len(beats)} beats, {" + ".join(cast.values())}{note}")
 
 
 def main():

@@ -1,0 +1,75 @@
+# Study Reels
+
+Drop in a PDF of notes, get vertical anime-host reels (1080x1920) for Instagram, YouTube Shorts and TikTok that together teach
+**every point in the notes**. One host explains, a second one reacts and asks. Voice and video are made on your Mac.
+
+```mermaid
+flowchart LR
+    pdf[PDF notes] --> extract[Extract numbered points]
+    extract --> script[Claude writes script.json]
+    script --> gate{Every point covered?}
+    gate -- no --> script
+    gate -- yes --> voice[Kokoro speaks each line]
+    voice --> build[Build HyperFrames project]
+    build --> render[Check layout, render MP4]
+    render --> verify[Whisper listens back]
+```
+
+## Quick start
+
+Needs an Apple silicon Mac. Full list and problems: [docs/SETUP.md](docs/SETUP.md).
+
+```bash
+./setup.sh
+```
+
+Then open this folder in Claude Code, put a PDF in `input/`, and say **"make reels from this PDF"**. Finished reels and a
+point-by-point coverage table land in `output/<name>/`.
+
+To see it work without writing anything, run the included example:
+
+```bash
+./reels example
+```
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `./reels extract input/notes.pdf` | PDF to numbered points in `work/notes/` |
+| `./reels cover notes` | Is every point in the script? |
+| `./reels build notes` | Speak the lines and build the reels, without rendering |
+| `./reels look notes 01` | Stills of a built reel |
+| `./reels make notes` | Gate, voice, build, layout check, render. Add ids (`01 03`) to do only some |
+| `./reels verify notes` | Coverage, plus a transcription of the finished reels compared with the script |
+| `./reels example` | Extract, make and verify the example in `examples/https-notes/` |
+
+## Docs
+
+| Page | For |
+| --- | --- |
+| [Setup](docs/SETUP.md) | Installing, and fixing common errors |
+| [Script format](docs/SCRIPT.md) | Every field of `script.json`: speakers, moods, cards |
+| [Voices](docs/VOICES.md) | Switching voice pairs, tuning pitch and speed |
+| [Characters](docs/CHARACTERS.md) | Changing hosts, and making your own (with the image prompt) |
+| [How it works](docs/HOW_IT_WORKS.md) | The code, the coverage rules and their limits |
+
+## What is in the repo
+
+    reels, setup.sh          the commands
+    config.json              hosts, voices, colours, volume
+    tools/                   extract, coverage, voice, build
+    template/                the look of a reel (HTML)
+    host/characters/         sprites, one folder per host and outfit
+    .claude/skills/          the steps Claude follows
+    examples/                a small PDF with its finished script
+    input/ work/ output/     your PDFs, generated files, finished reels (never committed)
+
+## Before you publish
+
+- **100% covered means every point is present, not that every explanation is right.** Read the script or watch the reel first.
+- **The sprites are fan art.** The characters belong to their publishers, and the art comes from
+  [waifu-desk](https://github.com/ekas-7/waifu-desk), which is non-commercial. Do not monetise reels made with them, and take
+  `host/characters/` out before making this repo public. An original host avoids this: see [Characters](docs/CHARACTERS.md).
+- The voices are synthetic Kokoro voices, not copies of any actress. Instagram, YouTube and TikTok each have rules on labelling
+  AI-made content; check them.

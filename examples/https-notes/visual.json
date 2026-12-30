@@ -1,0 +1,14 @@
+{
+ "p2-f1": [
+  "Client sends ClientHello and key share to the server",
+  "Server replies with ServerHello and certificate",
+  "Client sends Finished"
+ ],
+ "p3-s1": [
+  "Certificate chain",
+  "Root CA signs the intermediate CA",
+  "Intermediate CA signs the site certificate",
+  "Browser already trusts the root CA",
+  "Expired certificate: browser shows a warning"
+ ]
+}

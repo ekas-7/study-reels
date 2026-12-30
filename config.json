@@ -1,16 +1,21 @@
 {
   "host": "yor",
-  "voice": "af_heart",
-  "speed": 1.08,
+  "partner": "shinobu",
+  "voices": "anime",
   "say_as": {},
   "max_seconds": 75,
   "music_volume": 0.09,
+  "voice_sets": {
+    "anime": {"lead": {"voice": "jf_nezumi", "pitch": 1, "speed": 1.12}, "partner": {"voice": "jf_alpha", "pitch": 1.5, "speed": 1.2}},
+    "bright": {"lead": {"voice": "af_heart", "pitch": 3.5, "speed": 1.05}, "partner": {"voice": "af_jessica", "pitch": 4.5, "speed": 1.18}},
+    "narrator": {"lead": {"voice": "af_heart", "pitch": 0, "speed": 1.08}, "partner": {"voice": "af_jessica", "pitch": 0, "speed": 1.12}}
+  },
   "hosts": {
-    "yor":     {"accent": "#C8322B", "accent2": "#E9A23B", "paper": "#F7EBD6", "ink": "#1D2420", "mouth": [240, 271, 33, 20, 0, 2]},
-    "hinata":  {"accent": "#6A55A8", "accent2": "#F0B429", "paper": "#ECE9F6", "ink": "#1E1D3A", "mouth": [240, 195, 28, 16, 0, -2]},
+    "yor": {"accent": "#C8322B", "accent2": "#E9A23B", "paper": "#F7EBD6", "ink": "#1D2420", "mouth": [240, 271, 33, 20, 0, 2]},
+    "hinata": {"accent": "#6A55A8", "accent2": "#F0B429", "paper": "#ECE9F6", "ink": "#1E1D3A", "mouth": [240, 195, 28, 16, 0, -2]},
     "shinobu": {"accent": "#6B35A0", "accent2": "#2FA38C", "paper": "#E4F1EC", "ink": "#1D1A33", "mouth": [242, 301, 33, 22, 0, 1]},
-    "maki":    {"accent": "#1E6B52", "accent2": "#D9793F", "paper": "#EFEBDD", "ink": "#14211C", "mouth": [242, 213, 32, 20, 0, -1]},
+    "maki": {"accent": "#1E6B52", "accent2": "#D9793F", "paper": "#EFEBDD", "ink": "#14211C", "mouth": [242, 213, 32, 20, 0, -1]},
     "mitsuri": {"accent": "#C2356F", "accent2": "#8DB82E", "paper": "#FBE9EF", "ink": "#33182A", "mouth": [240, 238, 33, 21, 0, 1]},
-    "annie":   {"accent": "#2F6594", "accent2": "#D98B2B", "paper": "#EAF0F3", "ink": "#1B2530", "mouth": null}
+    "annie": {"accent": "#2F6594", "accent2": "#D98B2B", "paper": "#EAF0F3", "ink": "#1B2530", "mouth": null}
   }
 }

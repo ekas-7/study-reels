@@ -1,0 +1,352 @@
+{
+ "title": "How HTTPS keeps you safe",
+ "host": "yor",
+ "reels": [
+  {
+   "id": "01",
+   "title": "What HTTPS promises",
+   "beats": [
+    {
+     "who": "partner",
+     "say": "Look, a padlock! This site is totally honest!",
+     "mood": "happy",
+     "card": {
+      "type": "title",
+      "text": "Padlock = **honest** site?"
+     },
+     "covers": []
+    },
+    {
+     "who": "lead",
+     "say": "Nope. The padlock does not mean a site is honest.",
+     "mood": "idle",
+     "card": {
+      "type": "title",
+      "text": "The padlock is **not** a promise of honesty"
+     },
+     "covers": [
+      "p1-u9"
+     ]
+    },
+    {
+     "who": "partner",
+     "say": "What?! Then how does HTTPS keep me safe?",
+     "mood": "patted",
+     "say_as": "What?! Then how does H T T P S keep me safe?",
+     "card": {
+      "type": "formula",
+      "text": "HTTPS = HTTP inside a **TLS tunnel**"
+     },
+     "covers": [
+      "p1-u1"
+     ]
+    },
+    {
+     "who": "lead",
+     "say": "HTTPS is just HTTP, running inside a TLS tunnel.",
+     "mood": "idle",
+     "say_as": "H T T P S is just H T T P, running inside a T L S tunnel.",
+     "covers": [
+      "p1-u2"
+     ]
+    },
+    {
+     "who": "lead",
+     "say": "Plain HTTP uses port 80. HTTPS uses port 443.",
+     "mood": "working",
+     "say_as": "Plain H T T P uses port eighty. H T T P S uses port four forty three.",
+     "card": {
+      "type": "compare",
+      "left": {
+       "title": "Plain HTTP",
+       "items": [
+        "port **80**"
+       ]
+      },
+      "right": {
+       "title": "HTTPS",
+       "items": [
+        "port 443"
+       ]
+      }
+     },
+     "covers": [
+      "p1-u3"
+     ]
+    },
+    {
+     "who": "partner",
+     "say": "Okay, and what does the tunnel give me?",
+     "mood": "thinking",
+     "card": {
+      "type": "steps",
+      "title": "Three guarantees",
+      "items": [
+       "**Encryption:** nobody can read it",
+       "**Integrity:** any change is detected",
+       "**Authentication:** it is the real server"
+      ]
+     },
+     "covers": []
+    },
+    {
+     "who": "lead",
+     "say": "Three guarantees. Encryption: nobody on the network can read your data.",
+     "mood": "idle",
+     "covers": [
+      "p1-u4",
+      "p1-u5"
+     ]
+    },
+    {
+     "who": "lead",
+     "say": "Integrity: if any data is changed on the way, that gets detected.",
+     "mood": "idle",
+     "covers": [
+      "p1-u6"
+     ]
+    },
+    {
+     "who": "lead",
+     "say": "And authentication: you really are talking to the real server.",
+     "mood": "happy",
+     "covers": [
+      "p1-u7"
+     ]
+    },
+    {
+     "who": "partner",
+     "say": "So a phishing site can't have a padlock!",
+     "mood": "happy",
+     "card": {
+      "type": "points",
+      "title": "Common mistake",
+      "items": [
+       "Phishing site + **valid certificate**",
+       "Padlock: safe connection, not an honest owner"
+      ]
+     },
+     "covers": []
+    },
+    {
+     "who": "lead",
+     "say": "That is the common mistake. A phishing site can have a valid certificate too.",
+     "mood": "worried",
+     "covers": [
+      "p1-u8",
+      "p1-u10"
+     ]
+    },
+    {
+     "who": "partner",
+     "say": "But I just gave them my password!",
+     "mood": "worried",
+     "card": {
+      "type": "title",
+      "text": "Padlock for the connection. **Eyes** for the address."
+     },
+     "covers": []
+    },
+    {
+     "who": "lead",
+     "say": "Oh no.",
+     "mood": "patted",
+     "covers": []
+    }
+   ]
+  },
+  {
+   "id": "02",
+   "title": "The handshake",
+   "beats": [
+    {
+     "say": "Wait, my browser and a total stranger agree on a secret, in one round trip? How?",
+     "mood": "patted",
+     "card": {
+      "type": "title",
+      "text": "A shared secret in **1 round trip**"
+     },
+     "covers": [],
+     "who": "partner"
+    },
+    {
+     "say": "This is the TLS 1.3 handshake. First, the client sends a ClientHello, with its key share.",
+     "say_as": "This is the T L S one point three handshake. First, the client sends a client hello, with its key share.",
+     "mood": "working",
+     "card": {
+      "type": "steps",
+      "title": "TLS 1.3 handshake",
+      "items": [
+       "Client: **ClientHello** + key share",
+       "Server: **ServerHello** + certificate",
+       "Client: **Finished**"
+      ]
+     },
+     "covers": [
+      "p2-f1.1",
+      "p2-u1",
+      "p2-u3"
+     ]
+    },
+    {
+     "say": "The server answers the client with a ServerHello, and its certificate.",
+     "say_as": "The server answers the client with a server hello, and its certificate.",
+     "mood": "idle",
+     "covers": [
+      "p2-f1.2",
+      "p2-u2",
+      "p2-u4"
+     ]
+    },
+    {
+     "say": "Then the client sends Finished, and they can talk.",
+     "mood": "happy",
+     "covers": [
+      "p2-f1.3",
+      "p2-u5"
+     ]
+    },
+    {
+     "say": "TLS 1.3 needs just 1 round trip. The older TLS 1.2 needed 2 round trips.",
+     "say_as": "T L S one point three needs just one round trip. The older T L S one point two needed two round trips.",
+     "mood": "idle",
+     "card": {
+      "type": "compare",
+      "left": {
+       "title": "TLS 1.3",
+       "items": [
+        "1 round trip"
+       ]
+      },
+      "right": {
+       "title": "TLS 1.2",
+       "items": [
+        "2 round trips"
+       ]
+      }
+     },
+     "covers": [
+      "p2-u6",
+      "p2-u7"
+     ]
+    },
+    {
+     "say": "But which key does what? The public key is slow, so it is only used for proving identity.",
+     "mood": "thinking",
+     "card": {
+      "type": "table",
+      "head": [
+       "Key",
+       "Used for",
+       "Speed"
+      ],
+      "rows": [
+       [
+        "Public key",
+        "Proving identity",
+        "**Slow**"
+       ],
+       [
+        "Session key",
+        "Encrypting the data",
+        "**Fast**"
+       ]
+      ]
+     },
+     "covers": [
+      "p2-t1",
+      "p2-u8"
+     ]
+    },
+    {
+     "say": "The session key is fast, so it does the heavy work: encrypting the data.",
+     "mood": "happy",
+     "covers": [
+      "p2-t2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "03",
+   "title": "Who vouches for the site?",
+   "beats": [
+    {
+     "say": "Anyone can say they are your bank. So who proves it?",
+     "mood": "patted",
+     "card": {
+      "type": "title",
+      "text": "Who says this is **really** your bank?"
+     },
+     "covers": [],
+     "who": "partner"
+    },
+    {
+     "say": "The certificate chain! At the top, a root CA signs the intermediate CA.",
+     "say_as": "The certificate chain! At the top, a root C A signs the intermediate C A.",
+     "mood": "working",
+     "card": {
+      "type": "steps",
+      "title": "Certificate chain",
+      "items": [
+       "**Root CA** signs the intermediate CA",
+       "**Intermediate CA** signs the site certificate",
+       "Browser already **trusts the root CA**"
+      ]
+     },
+     "covers": [
+      "p3-s1.1",
+      "p3-s1.2"
+     ]
+    },
+    {
+     "say": "The intermediate CA then signs the site certificate.",
+     "say_as": "The intermediate C A then signs the site certificate.",
+     "mood": "idle",
+     "covers": [
+      "p3-s1.3"
+     ]
+    },
+    {
+     "say": "And your browser already trusts the root CA, so it can follow the chain all the way up.",
+     "say_as": "And your browser already trusts the root C A, so it can follow the chain all the way up.",
+     "mood": "happy",
+     "covers": [
+      "p3-s1.4"
+     ]
+    },
+    {
+     "say": "One catch. If the certificate is expired, the browser shows you a warning.",
+     "mood": "worried",
+     "card": {
+      "type": "points",
+      "title": "Certificate expired?",
+      "items": [
+       "Browser shows a **warning**",
+       "Do not click past it"
+      ]
+     },
+     "covers": [
+      "p3-s1.5"
+     ]
+    },
+    {
+     "who": "partner",
+     "say": "But I always click past that warning!",
+     "mood": "patted",
+     "card": {
+      "type": "title",
+      "text": "Broken chain? **Stop.**"
+     },
+     "covers": []
+    },
+    {
+     "who": "lead",
+     "say": "Please stop. It means the chain of trust is broken.",
+     "mood": "worried",
+     "covers": []
+    }
+   ]
+  }
+ ]
+}

@@ -21,17 +21,23 @@ Words the extractor says it missed go under `"page-<n>"`.
 
 ## 3. Write `work/<name>/script.json`
 
-    {"title": "...", "host": "yor", "reels": [
+    {"title": "...", "reels": [
       {"id": "01", "title": "...", "beats": [
-        {"say": "...", "mood": "happy", "card": {"type": "title", "text": "..."}, "covers": ["p1-u1"]}]}]}
+        {"who": "partner", "say": "...", "mood": "happy", "card": {"type": "title", "text": "..."}, "covers": ["p1-u1"]}]}]}
 
 **Reels.** One idea each, 25 to 60 seconds, 60 to 150 spoken words. Use as many reels as the notes need; never drop a point
 to save one. Each must make sense alone. Order them as a series.
 
-**Beats.** One or two short sentences, 8 to 28 words. The first is the hook: a question, a surprising fact or a mistake people make,
+**Two speakers.** The `lead` knows the topic and explains. The `partner` is a keen student: she overreacts, asks what the viewer is
+wondering, and says the common mistake out loud so the lead can correct it. Open with the partner, let her cut in every 2 or 3 beats,
+and end on a small joke or reaction when it fits. Her lines are 3 to 10 words. A wrong claim of hers must be corrected in the very next
+beat, and never goes in `covers`. Use the lead alone (leave out `who`) only if the person asks for one host.
+Hosts and voices come from `config.json`; set `host`, `partner` or `voices` in the script only when the person asks.
+
+**Beats.** One or two short sentences, up to 28 words. The first is the hook: a question, a surprising fact or a mistake people make,
 never "in this video". Last beat: the one thing to remember, or what the next reel answers.
 
-**Voice of the host.** Warm, quick, a bit playful, like a clever friend before an exam. Explain, with a concrete example where the note
+**Tone.** Warm, quick, a bit playful, like a clever friend before an exam. Explain, with a concrete example where the note
 is abstract. No filler, no emoji. Never add a fact that is not in the notes unless it is common knowledge needed to explain one, and
 never contradict them. If a note looks wrong, tell the person.
 

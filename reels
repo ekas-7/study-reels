@@ -2,15 +2,17 @@
 # ./reels extract input/notes.pdf     PDF -> numbered units in work/notes/
 # ./reels cover notes                 is every unit in the script?
 # ./reels make notes [reel ids]       check coverage, speak, build, check layout, render
+# ./reels build notes [reel ids]      speak and build only, to look before rendering
 # ./reels look notes 01               stills of a built reel, to look at before rendering
 # ./reels verify notes                coverage + listen to the finished reels
+# ./reels example                     extract, make and verify examples/https-notes
 set -e
 cd "$(dirname "$0")"
 PY=.venv/bin/python
 VOICE="$HOME/.claude/annie-desktop/tts/.venv-mlx/bin/python"
 [ -x "$VOICE" ] || VOICE=.venv-voice/bin/python
 HF="$PWD/tools/hf"
-cmd=$1; [ -n "$cmd" ] && shift || { sed -n '2,6s/^# //p' "$0"; exit 1; }
+cmd=$1; [ -n "$cmd" ] && shift || { sed -n '2,9s/^# //p' "$0"; exit 1; }
 
 ids() { $PY -c 'import json,sys; print(*(r["id"] for r in json.load(open(f"work/{sys.argv[1]}/script.json"))["reels"]))' "$1"; }
 
@@ -39,5 +41,9 @@ case $cmd in
     (cd "$dir" && "$HF" render --quality looks -o out.mp4 > render.log 2>&1) || { tail -15 "$dir/render.log"; exit 1; }
     mv "$dir/out.mp4" "output/$1/reel-$2.mp4"
     echo "output/$1/reel-$2.mp4" ;;
-  *) sed -n '2,6s/^# //p' "$0"; exit 1 ;;
+  example)
+    ./reels extract examples/https-notes/https-notes.pdf
+    cp examples/https-notes/script.json examples/https-notes/visual.json work/https-notes/
+    ./reels make https-notes && ./reels verify https-notes ;;
+  *) sed -n '2,9s/^# //p' "$0"; exit 1 ;;
 esac

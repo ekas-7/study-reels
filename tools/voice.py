@@ -1,9 +1,9 @@
-"""Speaks every beat with the local Kokoro voice and saves word timings and a mouth track.
+"""Speaks every beat with the local Kokoro voices and saves word timings and a mouth track.
 
 usage: voice.py work/notes [reel ids...]
-Lines are cached by their text, voice and speed, so changing one line re-speaks one line.
+Lines are cached by their text and voice settings, so changing one line re-speaks one line.
 """
-import hashlib, json, os, pathlib, sys
+import hashlib, json, os, pathlib, subprocess, sys
 
 os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
 import numpy as np
@@ -13,17 +13,40 @@ RATE, MOUTH_FPS = 24000, 12
 work = pathlib.Path(sys.argv[1])
 config = json.loads(pathlib.Path("config.json").read_text())
 script = json.loads((work / "script.json").read_text())
-voice, speed, say_as = config["voice"], config["speed"], config.get("say_as", {})
+say_as = config.get("say_as", {})
 cache = work / "voice"
 cache.mkdir(exist_ok=True)
-pipeline = None
+model = None
 
 
-def speak(text):
-    global pipeline
-    if pipeline is None:
+def voice_for(reel, beat):
+    name = reel.get("voices") or script.get("voices") or config["voices"]
+    if name not in config["voice_sets"]:
+        sys.exit(f"Unknown voices {name!r}. config.json has: {', '.join(config['voice_sets'])}")
+    who = beat.get("who", "lead")
+    if who not in ("lead", "partner"):
+        sys.exit(f'Reel {reel["id"]}: "who" must be "lead" or "partner", not {who!r}')
+    return config["voice_sets"][name][who]
+
+
+def raise_pitch(audio, semitones):
+    """Higher and younger, at the same length: play it faster, then stretch it back."""
+    if not semitones:
+        return audio
+    k = 2 ** (semitones / 12)
+    done = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(RATE), "-ac", "1", "-i", "-", "-af",
+                           f"asetrate={RATE * k:.0f},aresample={RATE},atempo={1 / k:.5f}", "-f", "f32le", "-"],
+                          input=audio.tobytes(), capture_output=True, check=True)
+    return np.frombuffer(done.stdout, np.float32).copy()
+
+
+def speak(text, voice, speed):
+    global model
+    if model is None:
         from mlx_audio.tts.utils import load_model
-        pipeline = load_model("mlx-community/Kokoro-82M-bf16")._get_pipeline(voice[0])
+        model = load_model("mlx-community/Kokoro-82M-bf16")
+    # Japanese voices still read English here, which is what gives them their accent.
+    pipeline = model._get_pipeline(voice[0] if voice[0] in "ab" else "a")
     audio, words, offset = [], [], 0.0
     for r in pipeline(text, voice=voice, speed=speed):
         chunk = np.array(r.audio, dtype=np.float32).reshape(-1)
@@ -75,12 +98,14 @@ for reel in script["reels"]:
     for i, beat in enumerate(reel["beats"], 1):
         text = beat["say"]
         spoken = beat.get("say_as", text)
-        for k, v in say_as.items():
-            spoken = spoken.replace(k, v)
-        key = hashlib.sha1(json.dumps([text, spoken, voice, speed, 2]).encode()).hexdigest()[:16]
+        for written, sound in say_as.items():
+            spoken = spoken.replace(written, sound)
+        v = voice_for(reel, beat)
+        key = hashlib.sha1(json.dumps([text, spoken, v["voice"], v["pitch"], v["speed"], 3]).encode()).hexdigest()[:16]
         beat_wav = cache / f"{key}.wav"
         if not beat_wav.exists() or not beat_wav.with_suffix(".json").exists():
-            audio, words = trim(*speak(spoken))
+            audio, words = speak(spoken, v["voice"], v["speed"])
+            audio, words = trim(raise_pitch(audio, v["pitch"]), words)
             shown = text.split()
             if len(shown) != len(words) or spoken != text:
                 # Captions always show the written line, spread over the spoken timings.
