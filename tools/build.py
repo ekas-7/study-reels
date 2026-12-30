@@ -272,6 +272,8 @@ def build(work, script, reel, voice, config, total):
         body, texts = card_html(g["card"], figures)
         words = [{**w, "start": w["start"] + b["voice"] - g["start"]} for b in g["beats"] for w in b["words"]]
         times = reveal_times(texts, words, g["start"], end - g["start"])
+        if times and "<h1" not in body and "<h2" not in body:  # Nothing else on the card: never leave it blank.
+            times[0] = min(times[0], round(g["start"] + .9, 3))
         if i == 0:  # The first frame is the thumbnail, so it is complete from the start.
             times = [0] * len(times)
         else:

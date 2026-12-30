@@ -22,8 +22,14 @@ Each sentence, bullet, heading and table row in the PDF is a numbered unit. A un
 1. a beat lists it in `covers`, and
 2. that beat's speech and card contain **all** its numbers and acronyms, and at least 70% of its other key words.
 
-The gate also fails if a diagram or scanned page has not been read, or if the PDF has words that ended up in no unit. Running headers,
+The gate also fails if a diagram, a formula or a scanned page has not been read, or if the PDF has words that ended up in no unit. Running headers,
 footers and page numbers are left out and listed at the end of `coverage.md`.
+
+Slides need extra care, which `extract.py` takes: pages stored sideways are turned upright, a picture cut into strips is joined again,
+formulas saved as pictures or set in maths fonts are marked READ BY EYE, and so are charts, whose bare axis numbers are listed at the end
+of `coverage.md` instead of counting as points.
+
+After `extract` with a page range, every coverage line says which pages it is about. 100% of pages 10-11 is not 100% of the PDF.
 
 `verify` then transcribes each reel and compares it with the script (at least 80% of key words), and checks that it was rendered from the
 current script and has the right length.
@@ -34,6 +40,7 @@ Claude compare the script with the pages, and why a person should look before pu
 ## Good to know
 
 - Lines are cached by text and voice settings, so changing one line re-speaks one line.
+- A card never stays blank: its first item shows within a second, even if the voice reaches it later.
 - Text stays inside the area that Instagram, TikTok and Shorts leave free of buttons.
 - Lip-sync swaps only the mouth between two frames, following the loudness of the voice 12 times a second.
 - A reply comes in 0.14 s after the other speaker; the same speaker pauses 0.26 s. Both are at the top of `tools/build.py`.

@@ -9,10 +9,13 @@ Work through the steps in order. Do not skip the reading or the review: the chec
 
 ## 1. Extract
 `./reels extract "input/<file>.pdf"`, then read `work/<name>/units.md` in full. Every line is a unit with an id.
+For a trial of a long PDF, add a page range: `./reels extract "input/<file>.pdf" 10-11` makes `work/<file>-p10-11/`. Report its coverage
+as those pages only, never as the whole PDF.
 
 ## 2. Read what the text layer cannot give
 Look at every `pages/pNN.png` once, to catch diagrams, handwriting and layout that changes the meaning.
-For each unit marked READ BY EYE, open its image and write what it says to `work/<name>/visual.json`, one fact per string:
+For each unit marked READ BY EYE, open its image and write what it says to `work/<name>/visual.json`, one fact per string
+(for a formula: write it out with its powers, fractions and result):
 
     {"p2-f1": ["Client sends ClientHello to the server", "Server replies with its certificate"], "p4-s1": ["..."]}
 

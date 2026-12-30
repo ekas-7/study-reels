@@ -37,6 +37,7 @@ To see it work without writing anything, run the included example:
 | Command | What it does |
 | --- | --- |
 | `./reels extract input/notes.pdf` | PDF to numbered points in `work/notes/` |
+| `./reels extract input/notes.pdf 10-11` | Only those pages, in `work/notes-p10-11/`: good for a trial |
 | `./reels cover notes` | Is every point in the script? |
 | `./reels build notes` | Speak the lines and build the reels, without rendering |
 | `./reels look notes 01` | Stills of a built reel |

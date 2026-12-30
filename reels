@@ -1,5 +1,5 @@
 #!/bin/sh
-# ./reels extract input/notes.pdf     PDF -> numbered units in work/notes/
+# ./reels extract input/notes.pdf     PDF -> numbered units in work/notes/ (add 10-11 for only those pages)
 # ./reels cover notes                 is every unit in the script?
 # ./reels make notes [reel ids]       check coverage, speak, build, check layout, render
 # ./reels build notes [reel ids]      speak and build only, to look before rendering
@@ -19,7 +19,8 @@ ids() { $PY -c 'import json,sys; print(*(r["id"] for r in json.load(open(f"work/
 case $cmd in
   extract)
     name=$(basename "$1" .pdf | tr 'A-Z ' 'a-z-' | tr -cd 'a-z0-9_-')
-    $PY tools/extract.py "$1" "work/$name" && echo "Read work/$name/units.md" ;;
+    [ -z "$2" ] || name="$name-p$2"
+    $PY tools/extract.py "$1" "work/$name" ${2:+"$2"} && echo "Read work/$name/units.md" ;;
   cover)  $PY tools/coverage.py "work/$1" ;;
   verify) $PY tools/coverage.py "work/$1" --final ;;
   build)

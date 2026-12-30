@@ -164,8 +164,9 @@ def main():
     good = sum(r["state"] == "covered" for r in rows)
     total = len(rows)
     pct = 100 * good / total if total else 0
+    part = f" of {data['part']}, not the whole PDF," if data.get("part") else ""
     lines = [f"# Coverage: {pathlib.Path(data['source']).name}", "",
-             f"**{good} of {total} source units covered ({pct:.1f}%)** across {len(script['reels'])} reels.", ""]
+             f"**{good} of {total} source units covered ({pct:.1f}%)**{part} across {len(script['reels'])} reels.", ""]
     bad = [r for r in rows if r["state"] != "covered"]
     for r in bad:
         why = "no beat claims it" if r["state"] == "missing" else f"beat {', '.join(r['where'])} leaves out: {', '.join(r['absent'])}"
@@ -181,6 +182,9 @@ def main():
     skipped = [f"page {p['page']}: {t}" for p in data["pages"] for t in p["furniture"]]
     lines += ["", "## Where each unit is taught", "", "| Unit | Page | Reel.beat | Source text |", "| --- | --- | --- | --- |"]
     lines += [f"| {r['id']} | {r['page']} | {', '.join(r['where']) or 'none'} | {r['text'].replace('|', '/')} |" for r in rows]
+    by_eye = [f"page {p['page']}: {t}" for p in data["pages"] for t in p.get("axis", []) + p.get("formulas", [])]
+    if by_eye:
+        lines += ["", "## Chart axes and formulas, checked through their figure", ""] + [f"- {s}" for s in by_eye]
     if skipped:
         lines += ["", "## Left out as headers, footers or page numbers", ""] + [f"- {s}" for s in skipped]
     out = pathlib.Path("output") / work.name
