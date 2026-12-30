@@ -9,13 +9,14 @@
   "voice_sets": {
     "anime": {"lead": {"voice": "jf_nezumi", "pitch": 1, "speed": 1.12}, "partner": {"voice": "jf_alpha", "pitch": 1.5, "speed": 1.2}},
     "bright": {"lead": {"voice": "af_heart", "pitch": 3.5, "speed": 1.05}, "partner": {"voice": "af_jessica", "pitch": 4.5, "speed": 1.18}},
-    "narrator": {"lead": {"voice": "af_heart", "pitch": 0, "speed": 1.08}, "partner": {"voice": "af_jessica", "pitch": 0, "speed": 1.12}}
+    "narrator": {"lead": {"voice": "af_heart", "pitch": 0, "speed": 1.08}, "partner": {"voice": "af_jessica", "pitch": 0, "speed": 1.12}},
+    "cast": {}
   },
   "hosts": {
-    "midori": {"accent": "#C2303A", "accent2": "#F2B84B", "paper": "#F6EFDF", "ink": "#1C2740", "mouth": [240, 254, 28, 16, 0, 0]},
-    "hana": {"accent": "#A23A86", "accent2": "#8FC1E8", "paper": "#F8ECF3", "ink": "#262A4A", "mouth": [240, 272, 29, 16, 0, 1]},
-    "momo": {"accent": "#BE1E62", "accent2": "#7CC7C0", "paper": "#F9EEF1", "ink": "#2A2329", "mouth": [242, 277, 30, 18, 0, 0]},
-    "jeanne": {"accent": "#B23A3A", "accent2": "#E58A6B", "paper": "#F3EFEA", "ink": "#1F2440", "mouth": [240, 295, 28, 16, 0, 1]},
+    "midori": {"accent": "#C2303A", "accent2": "#F2B84B", "paper": "#F6EFDF", "ink": "#1C2740", "mouth": [240, 254, 28, 16, 0, 0], "voice": {"voice": "jf_nezumi", "pitch": 1, "speed": 1.12}},
+    "hana": {"accent": "#A23A86", "accent2": "#8FC1E8", "paper": "#F8ECF3", "ink": "#262A4A", "mouth": [240, 272, 29, 16, 0, 1], "voice": {"voice": "jf_alpha", "pitch": 1.5, "speed": 1.2}},
+    "momo": {"accent": "#BE1E62", "accent2": "#7CC7C0", "paper": "#F9EEF1", "ink": "#2A2329", "mouth": [242, 277, 30, 18, 0, 0], "voice": {"voice": "af_jessica", "pitch": 4.5, "speed": 1.0}},
+    "jeanne": {"accent": "#B23A3A", "accent2": "#E58A6B", "paper": "#F3EFEA", "ink": "#1F2440", "mouth": [240, 295, 28, 16, 0, 1], "voice": {"voice": "af_heart", "pitch": 1.5, "speed": 1.08}},
     "yor": {"accent": "#C8322B", "accent2": "#E9A23B", "paper": "#F7EBD6", "ink": "#1D2420", "mouth": [240, 271, 33, 20, 0, 2]},
     "hinata": {"accent": "#6A55A8", "accent2": "#F0B429", "paper": "#ECE9F6", "ink": "#1E1D3A", "mouth": [240, 195, 28, 16, 0, -2]},
     "shinobu": {"accent": "#6B35A0", "accent2": "#2FA38C", "paper": "#E4F1EC", "ink": "#1D1A33", "mouth": [242, 301, 33, 22, 0, 1]},

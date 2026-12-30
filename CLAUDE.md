@@ -7,7 +7,7 @@ When someone drops a PDF in `input/` or asks for reels from notes, use the `pdf-
 - `./reels` with no arguments lists the commands. First time on a Mac: `./setup.sh`.
 - User docs are in `README.md` and `docs/`. When you change a command, field, default or limit, update them in the same commit.
 - `config.json`: hosts, voice sets, music volume, host colours. `host/characters/<name>/<outfit>/`: the sprites.
-  Given a new sprite sheet, follow "Add her" in `docs/CHARACTERS.md` (`tools/add_host.py`), then look at stills of both mouth states.
+  Given a new sprite sheet, follow "Add her" in `docs/CHARACTERS.md` (`tools/enlarge_sheet.py`, then `tools/add_host.py`), then look at stills of both mouth states.
 - `work/<name>/script.json` is the only thing written by hand. `work/<name>/reels/` is generated: never edit it, change
   the script, `template/` or `tools/build.py` and build again.
 - Never report 100% unless `./reels verify <name>` exits 0. Never weaken `tools/coverage.py` to make a script pass.

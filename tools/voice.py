@@ -26,7 +26,11 @@ def voice_for(reel, beat):
     who = beat.get("who", "lead")
     if who not in ("lead", "partner"):
         sys.exit(f'Reel {reel["id"]}: "who" must be "lead" or "partner", not {who!r}')
-    return config["voice_sets"][name][who]
+    v = config["voice_sets"][name]
+    if name == "cast":  # Each host keeps her own voice, whoever she is paired with.
+        host = reel.get(role := "host" if who == "lead" else "partner") or script.get(role) or config[role]
+        v = {who: config["hosts"].get(host, {}).get("voice") or config["voice_sets"]["anime"][who]}
+    return v[who]
 
 
 def raise_pitch(audio, semitones):

@@ -12,7 +12,7 @@
       "card": {"type": "title", "text": "The padlock is **not** a promise"}, "covers": ["p1-u9"]}]}]}
 ```
 
-`host`, `partner` and `voices` are optional and can also be set inside one reel. Without them, `config.json` decides.
+`host`, `partner` and `voices` are optional and can also be set inside one reel. Without them, `config.json` decides. Use `"voices": "cast"` so each host keeps her own voice in every pairing.
 Reel ids are two digits, in order. `"series_bars": true` in `config.json` shows bars at the top of the video that count them; it is off, because
 a new viewer should not feel they missed something.
 

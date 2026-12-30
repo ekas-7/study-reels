@@ -73,12 +73,15 @@ def key(w):
     return re.sub(r"[^a-z0-9]", "", w.lower())[:5]
 
 
-def reveal_times(texts, words, start, length):
-    """When the voice first says a word of each item; otherwise spread evenly."""
+def reveal_times(texts, words, start, length, shown=()):
+    """When the voice first says a word of each item; otherwise spread evenly. Items the last card already had come at once."""
     small = {"the", "and", "for", "with", "that", "this", "your", "you", "are", "from", "one", "its"}
     out, last = [], start - .2
     keys = [{key(w) for w in re.findall(r"[\w.]+", text) if len(w) > 2 or w.isdigit()} - small for text in texts]
     for i in range(len(texts)):
+        if texts[i] in shown:
+            out.append(round(start, 3))
+            continue
         # Only words that tell this item apart from the others can trigger it.
         want = keys[i] - set().union(*(k for j, k in enumerate(keys) if j != i))
         fallback = start + length * (i + .3) / max(1, len(texts)) * .85
@@ -266,12 +269,13 @@ def build(work, script, reel, voice, config, total):
             groups.append({"card": b["card"], "start": b["start"], "beats": [b]})
         else:
             groups[-1]["beats"].append(b)
-    cards, card_js, pops = [], [], []
+    cards, card_js, pops, shown = [], [], [], []
     for i, g in enumerate(groups):
         end = g["beats"][-1]["end"]
         body, texts = card_html(g["card"], figures)
         words = [{**w, "start": w["start"] + b["voice"] - g["start"]} for b in g["beats"] for w in b["words"]]
-        times = reveal_times(texts, words, g["start"], end - g["start"])
+        times = reveal_times(texts, words, g["start"], end - g["start"], shown)
+        shown = texts
         if times and "<h1" not in body and "<h2" not in body:  # Nothing else on the card: never leave it blank.
             times[0] = min(times[0], round(g["start"] + .9, 3))
         if i == 0:  # The first frame is the thumbnail, so it is complete from the start.

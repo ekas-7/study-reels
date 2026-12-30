@@ -2,6 +2,13 @@
 # Installs what the reels need, once. Safe to run again.
 set -e
 cd "$(dirname "$0")"
+if [ "$1" = "--upscaler" ]; then  # Optional, 52 MB: only for tools/enlarge_sheet.py.
+  tmp=$(mktemp -d); mkdir -p work/.tools
+  curl -fL -o "$tmp/e.zip" https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesrgan-ncnn-vulkan-20220424-macos.zip
+  echo "e0ad05580abfeb25f8d8fb55aaf7bedf552c375b5b4d9bd3c8d59764d2cc333a  $tmp/e.zip" | shasum -a 256 -c -
+  unzip -qo "$tmp/e.zip" -d "$tmp"; cp -R "$tmp/realesrgan-ncnn-vulkan" "$tmp/models" work/.tools/
+  chmod u+x work/.tools/realesrgan-ncnn-vulkan; rm -r "$tmp"; echo "Real-ESRGAN is ready."; exit 0
+fi
 command -v uv >/dev/null || { echo "Install uv first: brew install uv"; exit 1; }
 command -v ffmpeg >/dev/null || { echo "Install ffmpeg first: brew install ffmpeg"; exit 1; }
 [ -x .venv/bin/python ] || uv venv -q --python 3.12 .venv

@@ -8,6 +8,7 @@ the `lead`, who explains, and the `partner`, who reacts. Pitch is raised a littl
 | `anime` (default) | jf_nezumi | jf_alpha | Highest, Japanese voices speaking English, with an accent |
 | `bright` | af_heart | af_jessica | Clear American English, lively |
 | `narrator` | af_heart | af_jessica | No pitch change, calmer and more adult |
+| `cast` | her own | her own | Each host keeps the `voice` set for her under `hosts` in `config.json`, whoever she is paired with. Hosts without one use `anime` |
 
 ## Switching
 

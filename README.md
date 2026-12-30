@@ -59,7 +59,7 @@ To see it work without writing anything, run the included example:
 
     reels, setup.sh          the commands
     config.json              hosts, voices, colours, volume
-    tools/                   extract, coverage, voice, build, add_host
+    tools/                   extract, coverage, voice, build, add_host, enlarge_sheet
     template/                the look of a reel (HTML)
     host/characters/         sprites, one folder per host and outfit
     .claude/skills/          the steps Claude follows

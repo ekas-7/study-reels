@@ -13,8 +13,7 @@ Each reel has a `host` (the lead) and, when the script gives her lines, a `partn
 
 All lip-sync except `annie`, whose sheet has no open mouth. The sheets for `midori` and `jeanne` had none either, so theirs are
 drawn on by the tool below.
-`hana`, `momo` and `jeanne` were cut from small copies of their sheets (539 px wide), so they are a little soft: run the tool again if
-the full-size ones turn up.
+All four are cut from 1078 px sheets enlarged with `tools/enlarge_sheet.py`, so they stay sharp at full size.
 
 ## Make your own
 
@@ -64,6 +63,10 @@ Ask Claude Code: "add this sheet as a host called sumi". By hand:
 1. Cut the sheet, which needs a transparent background and should be at least 1000 px wide:
 
        .venv/bin/python tools/add_host.py sheet.png sumi/cardigan
+
+   A sheet under about 2000 px wide looks soft on a phone. Enlarge it first (`./setup.sh --upscaler`, once):
+
+       .venv/bin/python tools/enlarge_sheet.py sheet.png work/big.png
 
    It replaces `host/characters/sumi/cardigan/`. With several outfits, the first by name is used.
 2. Open `work/.host/sumi-faces.png`, calm face left and happy face right, and find the mouth. The corner of each face is 130,150 and
