@@ -3,8 +3,14 @@
 Each reel has a `host` (the lead) and, when the script gives her lines, a `partner`. Defaults are in `config.json`; `"host"` and
 `"partner"` in `script.json`, or inside one reel, override them.
 
-Included: `yor`, `shinobu`, `hinata`, `maki`, `mitsuri`, `annie`. All lip-sync except `annie`, whose sheet has no open mouth. These are
-fan art: see "Before you publish" in the [README](../README.md).
+| Host | Look | Source |
+| --- | --- | --- |
+| `midori` (default lead) | Green hair, red bows, round glasses, navy cardigan | Made for this repo with an image generator |
+| `hana` (default partner) | Pink hair, elf ears, flower halo, sailor top | Made for this repo with an image generator |
+| `yor`, `shinobu`, `hinata`, `maki`, `mitsuri`, `annie` | | Fan art: see "Before you publish" in the [README](../README.md) |
+
+All lip-sync except `annie`, whose sheet has no open mouth. `midori`'s sheet had none either, so hers is drawn on by the tool below.
+`hana` was cut from a small copy of her sheet (539 px wide), so she is a little soft: run the tool again if the full-size one turns up.
 
 ## Make your own
 
@@ -51,9 +57,13 @@ Row 1 A and row 4 A must match except for the mouth and blush: lip-sync swaps on
 
 Ask Claude Code: "add this sheet as a host called sumi". By hand:
 
-1. Cut the sheet into 14 frames with `tools/cut_sheet.py` from [waifu-desk](https://github.com/ekas-7/waifu-desk).
-2. Put them in `host/characters/sumi/<outfit>/` as `idle-1.webp`, `idle-2.webp`, `happy-1.webp` and so on for `idle`, `thinking`,
-   `working`, `happy`, `worried`, `sleepy`, `patted`. They must be 480 x 548 px. With several outfits, the first by name is used.
+1. Cut the sheet, which needs a transparent background and should be at least 1000 px wide:
+
+       .venv/bin/python tools/add_host.py sheet.png sumi/cardigan
+
+   It replaces `host/characters/sumi/cardigan/`. With several outfits, the first by name is used.
+2. Open `work/.host/sumi-faces.png`, calm face left and happy face right, and find the mouth. The corner of each face is 130,150 and
+   every 2 pixels are 1 unit. If the happy mouth is closed, run step 1 again with `--draw-mouth X,Y` to paint an open one there.
 3. Add her to `hosts` in `config.json`:
 
        "sumi": {"accent": "#C8322B", "accent2": "#E9A23B", "paper": "#F7EBD6", "ink": "#1D2420", "mouth": [240, 271, 33, 20, 0, 2]}
@@ -63,6 +73,6 @@ Ask Claude Code: "add this sheet as a host called sumi". By hand:
    | `accent` | Highlights, card shadow, her caption colour. White text must be readable on it |
    | `accent2` | The circle behind her. Pick something her clothes stand out from |
    | `paper`, `ink` | Background and text |
-   | `mouth` | Mouth centre x, y, half its width, half its height, then how far `happy-1` is shifted from `idle-1` (x, y), all in sprite pixels. `null` turns lip-sync off |
+   | `mouth` | Mouth centre x, y, half its width, half its height, then the happy frame offset printed by step 1. All in units of a 480 x 548 frame. `null` turns lip-sync off |
 
 4. Set her as `"host"`, then `./reels build <name>` and `./reels look <name> 01`. If you see an edge around the mouth, adjust `mouth`.

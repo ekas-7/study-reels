@@ -140,13 +140,13 @@ def pop():
 
 def host_frames(who, out, rig):
     """Enlarge the frames once with a clean filter; keep them for later reels."""
-    src = next(iter(sorted((ROOT / "host/characters" / who).glob("*/idle-1.webp"))), pathlib.Path("none")).parent
+    src = next(iter(sorted((ROOT / "host/characters" / who).glob("*/idle-1.*"))), pathlib.Path("none")).parent
     cache = ROOT / "work/.host" / who
-    if not (src / "idle-1.webp").exists():
+    if not any(src.glob("idle-1.*")):
         sys.exit(f"No sprites for host {who} in host/characters/{who}/<outfit>/")
     cache.mkdir(parents=True, exist_ok=True)
     jobs = []
-    for f in src.glob("*-[12].webp"):
+    for f in src.glob("*-[12].*"):
         big = cache / f"{f.stem}.png"
         if not big.exists():
             jobs.append(subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-i", str(f), "-vf",

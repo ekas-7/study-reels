@@ -3,7 +3,7 @@
 `work/<name>/script.json` is the only file written by hand (or by Claude). A finished one: [examples/https-notes/script.json](../examples/https-notes/script.json).
 
 ```json
-{"title": "How HTTPS keeps you safe", "host": "yor", "partner": "shinobu", "voices": "anime",
+{"title": "How HTTPS keeps you safe", "host": "midori", "partner": "hana", "voices": "anime",
  "reels": [
    {"id": "01", "title": "What HTTPS promises", "beats": [
      {"who": "partner", "say": "Look, a padlock! This site is totally honest!", "mood": "happy",

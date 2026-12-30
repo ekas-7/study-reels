@@ -13,6 +13,8 @@
 Everything up to `output/` lives in `work/<name>/` and can be made again, except `script.json` and `visual.json`. `work/` is not
 committed, so copy those two somewhere safe if you want to keep them.
 
+`tools/add_host.py` is separate: it turns a sprite sheet into a host. See [Characters](CHARACTERS.md).
+
 ## What counts as covered
 
 Each sentence, bullet, heading and table row in the PDF is a numbered unit. A unit is covered when:

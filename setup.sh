@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 command -v uv >/dev/null || { echo "Install uv first: brew install uv"; exit 1; }
 command -v ffmpeg >/dev/null || { echo "Install ffmpeg first: brew install ffmpeg"; exit 1; }
 [ -x .venv/bin/python ] || uv venv -q --python 3.12 .venv
-.venv/bin/python -c "import pymupdf, numpy, yaml" 2>/dev/null || uv pip install --python .venv/bin/python pymupdf numpy pyyaml
+.venv/bin/python -c "import pymupdf, numpy, yaml, PIL" 2>/dev/null || uv pip install --python .venv/bin/python pymupdf numpy pyyaml pillow
 # The voice: reuse the Waifu Desk app's Kokoro if it is on this Mac, else make our own (about 1.3 GB).
 if [ ! -x "$HOME/.claude/annie-desktop/tts/.venv-mlx/bin/python" ] && [ ! -x .venv-voice/bin/python ]; then
   uv venv -q --python 3.12 .venv-voice

@@ -58,7 +58,7 @@ To see it work without writing anything, run the included example:
 
     reels, setup.sh          the commands
     config.json              hosts, voices, colours, volume
-    tools/                   extract, coverage, voice, build
+    tools/                   extract, coverage, voice, build, add_host
     template/                the look of a reel (HTML)
     host/characters/         sprites, one folder per host and outfit
     .claude/skills/          the steps Claude follows
@@ -68,8 +68,10 @@ To see it work without writing anything, run the included example:
 ## Before you publish
 
 - **100% covered means every point is present, not that every explanation is right.** Read the script or watch the reel first.
-- **The sprites are fan art.** The characters belong to their publishers, and the art comes from
-  [waifu-desk](https://github.com/ekas-7/waifu-desk), which is non-commercial. Do not monetise reels made with them, and take
-  `host/characters/` out before making this repo public. An original host avoids this: see [Characters](docs/CHARACTERS.md).
+- **Some sprites are fan art:** `yor`, `shinobu`, `hinata`, `maki`, `mitsuri` and `annie` belong to their publishers, and the art comes
+  from [waifu-desk](https://github.com/ekas-7/waifu-desk), which is non-commercial. Do not monetise reels made with them, and take their
+  folders out of `host/characters/` before making this repo public.
+- **Check the two default hosts too.** `midori` and `hana` were made with an image generator. Make sure its terms allow your use and that
+  neither looks too much like an existing character. See [Characters](docs/CHARACTERS.md).
 - The voices are synthetic Kokoro voices, not copies of any actress. Instagram, YouTube and TikTok each have rules on labelling
   AI-made content; check them.
