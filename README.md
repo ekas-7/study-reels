@@ -70,7 +70,8 @@ To see it work without writing anything, run the included example:
 - **100% covered means every point is present, not that every explanation is right.** Read the script or watch the reel first.
 - **Some sprites are fan art:** `yor`, `shinobu`, `hinata`, `maki`, `mitsuri` and `annie` belong to their publishers, and the art comes
   from [waifu-desk](https://github.com/ekas-7/waifu-desk), which is non-commercial. Do not monetise reels made with them, and take their
-  folders out of `host/characters/` before making this repo public.
+  folders out of `host/characters/` before making this repo public. The same goes for `jeanne`, who looks like a *Fate/Grand Order*
+  character, and for `momo` until you have confirmed where her design comes from.
 - **Check the two default hosts too.** `midori` and `hana` were made with an image generator. Make sure its terms allow your use and that
   neither looks too much like an existing character. See [Characters](docs/CHARACTERS.md).
 - The voices are synthetic Kokoro voices, not copies of any actress. Instagram, YouTube and TikTok each have rules on labelling

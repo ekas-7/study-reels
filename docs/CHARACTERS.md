@@ -7,10 +7,14 @@ Each reel has a `host` (the lead) and, when the script gives her lines, a `partn
 | --- | --- | --- |
 | `midori` (default lead) | Green hair, red bows, round glasses, navy cardigan | Made for this repo with an image generator |
 | `hana` (default partner) | Pink hair, elf ears, flower halo, sailor top | Made for this repo with an image generator |
+| `momo` | Pale pink hair, ram horns, floppy ears, bell collar | Supplied sheet. Origin not confirmed |
+| `jeanne` | Silver hair, gold eyes, navy coat with a fur collar | Supplied sheet. Fan art: looks like Jeanne d'Arc (Alter) from *Fate/Grand Order* |
 | `yor`, `shinobu`, `hinata`, `maki`, `mitsuri`, `annie` | | Fan art: see "Before you publish" in the [README](../README.md) |
 
-All lip-sync except `annie`, whose sheet has no open mouth. `midori`'s sheet had none either, so hers is drawn on by the tool below.
-`hana` was cut from a small copy of her sheet (539 px wide), so she is a little soft: run the tool again if the full-size one turns up.
+All lip-sync except `annie`, whose sheet has no open mouth. The sheets for `midori` and `jeanne` had none either, so theirs are
+drawn on by the tool below.
+`hana`, `momo` and `jeanne` were cut from small copies of their sheets (539 px wide), so they are a little soft: run the tool again if
+the full-size ones turn up.
 
 ## Make your own
 
