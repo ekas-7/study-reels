@@ -1,0 +1,30 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #rig { position: absolute; left: 70px; top: 864px; width: 940px; height: 1074px; transform-origin: 50% 100%; }
+    .pose { position: absolute; left: 0; top: 0; width: 940px; height: 1074px; opacity: 0; }
+    #pose-idle-1 { opacity: 1; }
+  </style>
+  <div id="root" data-composition-id="host" data-width="1080" data-height="1920" data-layout-ignore>
+    <div id="rig" data-layout-ignore>{{HOST_IMGS}}</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const poses = "#rig [id^='pose-']";
+    // One picture at a time. Every state is set at an exact time, so any frame can be drawn on its own.
+    function pose(name, t) {
+      tl.set(poses, { opacity: 0 }, t);
+      tl.set("#pose-" + name, { opacity: 1 }, t);
+      if (name === "idle-2" || !/^(idle|happy)/.test(name)) tl.set("#rig [id^='mouth-']", { opacity: 0 }, t);
+    }
+    function lip(id, on, t) { tl.set("#" + id, { opacity: on }, t); }
+    // A small squash and settle on every change of thought.
+    function take(t, lean) {
+      tl.to("#rig", { scaleY: 0.965, scaleX: 1.015, duration: 0.09, ease: "power2.out" }, t);
+      tl.to("#rig", { scaleY: 1, scaleX: 1, rotation: lean, duration: 0.5, ease: "back.out(2.2)" }, t + 0.09);
+    }
+    {{HOST_JS}}
+    tl.fromTo("#rig", { y: 0 }, { y: 9, duration: 1.7, ease: "sine.inOut", yoyo: true, repeat: Math.max(0, Math.floor({{DURATION}} / 1.7) - 1) }, 0);
+    window.__timelines["host"] = tl;
+  </script>
+</template>

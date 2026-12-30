@@ -1,0 +1,22 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Nunito", sans-serif; font-weight: 900; color: {{INK}}; }
+    .cap { position: absolute; left: 120px; top: 752px; width: 768px; height: 84px; }
+    .cap > div { height: 84px; display: flex; align-items: center; justify-content: center; gap: 4px; white-space: nowrap; letter-spacing: -0.01em; }
+    .cap span { display: inline-block; padding: 0 8px; border-radius: 12px; line-height: 1.2; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    {{CAPS}}
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // The word being spoken gets the highlight.
+    function say(id, a, b) {
+      tl.set(id, { backgroundColor: "{{ACCENT}}", color: "#ffffff" }, a);
+      tl.set(id, { backgroundColor: "rgba(0,0,0,0)", color: "{{INK}}" }, Math.max(a + 0.08, b));
+    }
+    {{CAP_JS}}
+    tl.set({}, {}, {{DURATION}});
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

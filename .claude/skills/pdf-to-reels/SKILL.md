@@ -1,0 +1,72 @@
+---
+name: pdf-to-reels
+description: Turn a PDF of notes into anime-host vertical reels with every point covered. Use when a PDF is dropped in input/, or for "make reels from this PDF", "waifu reels", "shorts from my notes".
+---
+
+# PDF to reels
+
+Work through the steps in order. Do not skip the reading or the review: the checker finds missing points, not wrong ones.
+
+## 1. Extract
+`./reels extract "input/<file>.pdf"`, then read `work/<name>/units.md` in full. Every line is a unit with an id.
+
+## 2. Read what the text layer cannot give
+Look at every `pages/pNN.png` once, to catch diagrams, handwriting and layout that changes the meaning.
+For each unit marked READ BY EYE, open its image and write what it says to `work/<name>/visual.json`, one fact per string:
+
+    {"p2-f1": ["Client sends ClientHello to the server", "Server replies with its certificate"], "p4-s1": ["..."]}
+
+Transcribe exactly what is there. Something illegible: ask the person, do not guess. Purely decorative: `[]`.
+Words the extractor says it missed go under `"page-<n>"`.
+
+## 3. Write `work/<name>/script.json`
+
+    {"title": "...", "host": "yor", "reels": [
+      {"id": "01", "title": "...", "beats": [
+        {"say": "...", "mood": "happy", "card": {"type": "title", "text": "..."}, "covers": ["p1-u1"]}]}]}
+
+**Reels.** One idea each, 25 to 60 seconds, 60 to 150 spoken words. Use as many reels as the notes need; never drop a point
+to save one. Each must make sense alone. Order them as a series.
+
+**Beats.** One or two short sentences, 8 to 28 words. The first is the hook: a question, a surprising fact or a mistake people make,
+never "in this video". Last beat: the one thing to remember, or what the next reel answers.
+
+**Voice of the host.** Warm, quick, a bit playful, like a clever friend before an exam. Explain, with a concrete example where the note
+is abstract. No filler, no emoji. Never add a fact that is not in the notes unless it is common knowledge needed to explain one, and
+never contradict them. If a note looks wrong, tell the person.
+
+**Speaking.** Write what is to be read aloud. When the voice would stumble (formulas, code, odd acronyms), add `"say_as"` with a
+phonetic spelling; captions still show `say`. Repeated words go in `say_as` in `config.json`.
+
+**Moods.** `idle` (talks), `happy` (hook, payoff), `thinking` (question), `working` (steps), `worried` (mistake, risk),
+`patted` (surprise), `sleepy` (joke). Vary them.
+
+**Cards.** The card shows, the voice explains; do not print the sentence being spoken. Leave `card` out to keep the last one up.
+`**word**` highlights.
+
+| type | fields | limits |
+| --- | --- | --- |
+| title | text, sub? | text 7 words |
+| points / steps | title?, items | 4 items, 7 words each |
+| number | value, label | value 6 characters |
+| define | term, text | text 14 words |
+| formula | text, legend? | 3 legend lines |
+| compare | left, right: {title, items} | 2 items a side |
+| table | title?, head, rows | 3 columns, 4 rows; split longer tables |
+| figure | src (`figures/p02-1.png`), caption? | only when readable on a phone; else rebuild it as steps |
+
+**covers.** List the units a beat really teaches. All of a unit's numbers and acronyms and most of its key words must be in that beat's
+speech or card. Split a dense unit over several beats that each claim it. Headings count: name the topic.
+
+## 4. Check
+`./reels cover <name>` until it reports 100%. Fix the script, never the checker.
+Then compare the script with the page images yourself, page by page: is each point explained correctly, in the right order, with
+nothing twisted by the shortening? Fix what you find.
+
+## 5. Build and look
+`./reels build <name>`, then `./reels look <name> 01` for each reel, and read the PNGs. Look for cards too full, wrong mood,
+reveals out of step. A reel over 75 seconds: split it.
+
+## 6. Render and verify
+`./reels make <name>` (or with ids for only some reels), then `./reels verify <name>`, which listens to the finished files.
+Give the person the reels in `output/<name>/`, the coverage line exactly as printed, and anything you were unsure of.

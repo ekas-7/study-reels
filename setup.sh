@@ -1,0 +1,15 @@
+#!/bin/sh
+# Installs what the reels need, once. Safe to run again.
+set -e
+cd "$(dirname "$0")"
+command -v uv >/dev/null || { echo "Install uv first: brew install uv"; exit 1; }
+command -v ffmpeg >/dev/null || { echo "Install ffmpeg first: brew install ffmpeg"; exit 1; }
+[ -x .venv/bin/python ] || uv venv -q --python 3.12 .venv
+.venv/bin/python -c "import pymupdf, numpy, yaml" 2>/dev/null || uv pip install --python .venv/bin/python pymupdf numpy pyyaml
+# The voice: reuse the Waifu Desk app's Kokoro if it is on this Mac, else make our own (about 1.3 GB).
+if [ ! -x "$HOME/.claude/annie-desktop/tts/.venv-mlx/bin/python" ] && [ ! -x .venv-voice/bin/python ]; then
+  uv venv -q --python 3.12 .venv-voice
+  uv pip install --python .venv-voice/bin/python mlx-audio==0.6.10 "misaki[en]==0.9.4" soundfile \
+    "en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl"
+fi
+echo "Ready."

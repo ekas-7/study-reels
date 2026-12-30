@@ -1,0 +1,5 @@
+.venv/
+.venv-voice/
+work/
+output/
+input/*.pdf
