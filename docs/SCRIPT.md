@@ -40,7 +40,7 @@ a new viewer should not feel they missed something.
 | `formula` | `text`, `legend`? (list) | 3 legend lines |
 | `compare` | `left`, `right`: each `title`, `items` | 2 items a side |
 | `table` | `title`?, `head`, `rows` | 3 columns, 4 rows |
-| `figure` | `src` such as `figures/p02-1.png`, `caption`? | Readable on a phone |
+| `figure` | `src` such as `figures/p02-1.png` or your own `charts/name.png`, `caption`? | Readable on a phone |
 
 ## visual.json
 

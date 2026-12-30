@@ -11,6 +11,8 @@ Work through the steps in order. Do not skip the reading or the review: the chec
 `./reels extract "input/<file>.pdf"`, then read `work/<name>/units.md` in full. Every line is a unit with an id.
 For a trial of a long PDF, add a page range: `./reels extract "input/<file>.pdf" 10-11` makes `work/<file>-p10-11/`. Report its coverage
 as those pages only, never as the whole PDF.
+To make a long PDF in batches, keep one project: write some reels, `./reels build <name> <ids>`, then `./reels render-one <name> <id>` for each.
+`make` and `verify` keep failing until every unit is covered. Tell the person how much is done, and that it is not finished.
 
 ## 2. Read what the text layer cannot give
 Look at every `pages/pNN.png` once, to catch diagrams, handwriting and layout that changes the meaning.
@@ -66,6 +68,10 @@ phonetic spelling; captions still show `say`. Repeated words go in `say_as` in `
 | compare | left, right: {title, items} | 2 items a side |
 | table | title?, head, rows | 3 columns, 4 rows; split longer tables |
 | figure | src (`figures/p02-1.png`), caption? | only when readable on a phone; else rebuild it as steps |
+
+**Charts.** A chart copied from a slide has hairlines and labels too small for a phone. Redraw it from the slide's own data as a 1500 x 640 PNG in
+`work/<name>/charts/` (extract empties `figures/`): thick lines, 3 to 5 labels of 50 px or more, the reel's colours, background `#fffdf7`.
+Check a few points against the slide. Use it as `"src": "charts/<file>.png"` with a caption of one line.
 
 **covers.** List the units a beat really teaches. All of a unit's numbers and acronyms and most of its key words must be in that beat's
 speech or card. Split a dense unit over several beats that each claim it. Headings count: name the topic.
