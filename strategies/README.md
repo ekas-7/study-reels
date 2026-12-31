@@ -18,6 +18,7 @@ Works for every subject (finance, tech, DSA), so it sits outside those folders. 
 | [experiments.md](experiments.md) | What to test next, and how to tell if it worked |
 | [viral-reels.csv](viral-reels.csv) | 24 anime-hosted reels with views, shares, length, pacing and strategy |
 | [case-jayantcreates.md](case-jayantcreates.md) | One account studied closely: a 518,000-view reel and what its other winners share |
+| [video-tools.md](video-tools.md) | Outside video skills and shot libraries we could borrow from, and what to watch out for |
 | `measure_pace.py` | Measures how often the picture changes in any reel file |
 
 ## The answer in one line

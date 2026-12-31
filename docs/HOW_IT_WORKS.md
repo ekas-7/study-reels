@@ -44,7 +44,8 @@ Claude compare the script with the pages, and why a person should look before pu
 - Text stays inside the area that Instagram, TikTok and Shorts leave free of buttons.
 - Lip-sync swaps only the mouth between two frames, following the loudness of the voice 12 times a second.
 - A reply comes in 0.14 s after the other speaker; the same speaker pauses 0.26 s. Both are at the top of `tools/build.py`.
-- The music is a quiet synthesised loop made by `tools/build.py`, so there is nothing to license. `music_volume` 0 turns it off.
-- `tools/loud.py` sets every finished reel to `loudness` in `config.json` (-11 LUFS, a bit louder than most platforms play). Effects are made in `effect()` in `tools/scenes.py`.
-- The `scenes` style, the default, is drawn by `tools/scenes.py` with `template/scenes/`: places, moving things and sound effects are all made in code.
+- The music and effects are real recordings in `template/sounds/`, all CC0, so there is nothing to license or credit ([sources](../template/sounds/SOURCES.md)). `tools/sounds.py` places them. `music_volume` 0 turns the music off.
+- The music stops while a question waits for its answer and under the line before the last one, so the answer and the last joke land in silence.
+- `tools/loud.py` sets every finished reel to `loudness` in `config.json` (-11 LUFS, a bit louder than most platforms play).
+- The `scenes` style, the default, is drawn by `tools/scenes.py` with `template/scenes/`: places and moving things are made in code. Only `whip` moves get a whoosh.
 - To change the look, edit `template/`, not `work/<name>/reels/`, which is overwritten on every build.

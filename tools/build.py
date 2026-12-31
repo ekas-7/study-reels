@@ -4,7 +4,7 @@ usage: build.py work/notes [reel ids...]
 """
 import html, json, pathlib, re, shutil, subprocess, sys, wave
 import numpy as np
-import scenes
+import scenes, sounds
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RATE, GAP, REPLY_GAP, LEAD, TAIL = 24000, .26, .14, .12, .9  # A reply comes in faster than the next thought.
@@ -101,46 +101,11 @@ def read_wav(path):
         return np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768
 
 
-def write_wav(path, x):
+def write_wav(path, x, rate=RATE):
     with wave.open(str(path), "wb") as w:
-        w.setnchannels(1), w.setsampwidth(2), w.setframerate(RATE)
+        w.setnchannels(1), w.setsampwidth(2), w.setframerate(rate)
         w.writeframes((np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes())
 
-
-def music(seconds, seed):
-    """A soft synthesised chord loop, made here so there is nothing to license."""
-    rng, n = np.random.default_rng(seed), int(seconds * RATE)
-    out = np.zeros(n + RATE * 4, np.float32)
-    beat = 60 / 84
-    chords = [(57, 60, 64, 67), (53, 57, 60, 64), (48, 55, 59, 64), (55, 59, 62, 66)]
-
-    def note(at, midi, length, gain, bright):
-        t = np.arange(int(length * RATE)) / RATE
-        f = 440 * 2 ** ((midi - 69) / 12)
-        s = np.sin(2 * np.pi * f * t) + bright * np.sin(4 * np.pi * f * t) * np.exp(-3 * t)
-        s *= np.minimum(1, t / .012) * np.exp(-2.2 * t / length) * np.minimum(1, (length - t) / .1)
-        i = int(at * RATE)
-        s = s[:max(0, len(out) - i)]
-        out[i:i + len(s)] += (gain * s).astype(np.float32)
-
-    for bar in range(int(seconds / (4 * beat)) + 1):
-        chord, t0 = chords[bar % 4], bar * 4 * beat
-        note(t0, chord[0] - 12, 3.2 * beat, .20, .1)
-        for k, m in enumerate(chord):
-            note(t0 + .02 * k, m, 3.8 * beat, .07, .25)
-        for step in (1.5, 2, 3, 3.5):
-            note(t0 + step * beat, int(rng.choice(chord)) + 12, 1.2 * beat, .05, .4)
-    out = out[:n]
-    fade = np.minimum(1, np.minimum(np.arange(n) / (.4 * RATE), np.arange(n)[::-1] / (1.2 * RATE)))
-    return out * fade / max(.01, np.abs(out).max()) * .8
-
-
-def pop():
-    t = np.arange(int(.14 * RATE)) / RATE
-    return .5 * np.sin(2 * np.pi * (520 * t + 1800 * t ** 2)) * np.exp(-30 * t) * np.minimum(1, t / .003)
-
-
-# ---------- host ----------
 
 def host_frames(who, out, rig):
     """Enlarge the frames once with a clean filter; keep them for later reels."""
@@ -271,8 +236,8 @@ def build(work, script, reel, voice, config, total):
         x, i = read_wav(b["wav"]), int(b["voice"] * RATE)
         speech[i:i + len(x)] += x[:len(speech) - i]
     write_wav(assets / "voice.wav", speech)
-    write_wav(assets / "music.wav", music(duration, int(re.sub(r"\D", "", rid) or 1)))
-    write_wav(assets / "pop.wav", pop())
+    write_wav(assets / "music.wav", sounds.music(duration, speech, beats, RATE))
+    shutil.copy(ROOT / "template/sounds/pop-1.wav", assets / "pop.wav")
     shutil.copy(ROOT / "template/gsap.min.js", assets / "gsap.min.js")
 
     if (reel.get("style") or script.get("style") or config["style"]) == "scenes":
@@ -352,7 +317,7 @@ def build(work, script, reel, voice, config, total):
         "BARS": "" if not config.get("series_bars") else "".join(f'<i class="{"on" if x["id"] == rid else "done" if done else ""}"></i>'
                         for x, done in zip(script["reels"], [y["id"] < rid for y in script["reels"]])),
         "MUSIC": str(config["music_volume"]),
-        "POPS": "\n".join(f'<audio id="pop-{i}" src="assets/pop.wav" data-start="{max(0, p):.3f}" data-duration="0.14" data-volume="0.22" data-track-index="5"></audio>' for i, p in enumerate(pops)),
+        "POPS": "\n".join(f'<audio id="pop-{i}" src="assets/pop.wav" data-start="{max(0, p):.3f}" data-duration="0.24" data-volume="0.22" data-track-index="5"></audio>' for i, p in enumerate(pops)),
         **{k.upper(): theme[k] for k in ("accent", "accent2", "paper", "ink")},
     }
     for name in ("index.html", "compositions/cards.html", "compositions/host.html", "compositions/captions.html"):

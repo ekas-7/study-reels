@@ -3,7 +3,7 @@
 build.py calls write() unless the style is "cards". The format is in docs/SCRIPT.md.
 """
 import pathlib, re, shutil, sys
-import numpy as np
+import sounds as recorded
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 MOODS = ["thinking", "working", "worried", "sleepy", "patted"]
@@ -281,23 +281,6 @@ def thing(p, n, r, kit, figures, sounds):
 
 # ---------- sound effects ----------
 
-def effect(name, rate):
-    t = np.arange(int(rate * {"whoosh": .32, "thud": .4, "tick": .04, "ding": .9, "coin": .35, "pop": .14}[name])) / rate
-    if name == "whoosh":
-        noise = np.random.default_rng(4).standard_normal(len(t))
-        smooth = np.convolve(noise, np.ones(9) / 9, "same")
-        return .28 * smooth * np.sin(np.pi * t / t[-1]) ** 2
-    if name == "thud":
-        return .95 * np.sin(2 * np.pi * (55 * t + 9 * (1 - np.exp(-18 * t)))) * np.exp(-9 * t)
-    if name == "tick":
-        return .28 * np.sin(2 * np.pi * 1900 * t) * np.exp(-140 * t)
-    if name == "ding":
-        return .4 * (np.sin(2 * np.pi * 1320 * t) + .5 * np.sin(2 * np.pi * 1980 * t)) * np.exp(-5 * t)
-    if name == "coin":
-        return .35 * np.where(t < .07, np.sin(2 * np.pi * 988 * t), np.sin(2 * np.pi * 1319 * t)) * np.exp(-8 * t)
-    return .5 * np.sin(2 * np.pi * (520 * t + 1800 * t ** 2)) * np.exp(-30 * t) * np.minimum(1, t / .003)
-
-
 # ---------- hosts ----------
 
 def host_js(rig, shots, flap):
@@ -343,12 +326,12 @@ def host_js(rig, shots, flap):
 
 def write(kit, work, out, beats, duration, places, rigs, flaps, fill):
     """kit is build.py itself, for the helpers both styles share."""
-    esc, key, rate = kit.esc, kit.key, kit.RATE
+    esc, key = kit.esc, kit.key
     shots, sounds, js, clips, figures = shots_of(beats, duration, key, places), [], [], [], []
     for i, s in enumerate(shots):
         if i:
             js.append(f'enter("{s["enter"]}",{s["start"]});')
-            if s["enter"] in ("whip", "zoom"):
+            if s["enter"] == "whip":  # Only the big sideways moves: a whoosh on every cut sounds cheap.
                 sounds.append((s["start"] - .16, "whoosh"))
         out_time = {"whip": .12, "zoom": .14}.get(shots[i + 1]["enter"], 0) if i + 1 < len(shots) else 0
         if s.get("move"):
@@ -374,7 +357,7 @@ def write(kit, work, out, beats, duration, places, rigs, flaps, fill):
             hold = next(s["beat"] for s in shots if p in s["show"])
             a, b = r["start"] + .6, hold["end"]
             js.append(f'tl.fromTo("#prop-{n} .time i",{{scaleX:1}},{{scaleX:0,duration:{b - a:.3f},ease:"none"}},{a:.3f});')
-            sounds += [(a + k * .5, "tick") for k in range(int((b - a) / .5) + 1)]
+            sounds += [(a + k * .5, "clock") for k in range(int((b - a) / .5) + 1)]
             shown = next((s["start"] for s in shots if p in s["show"] and s.get("reveal")), None)
             if shown:
                 for i in range(len(p["options"])):
@@ -411,12 +394,7 @@ def write(kit, work, out, beats, duration, places, rigs, flaps, fill):
                 js.append(f'nod("{b["who"]}",{t0 + .001:.3f});') if t0 - shot["start"] > .28 else None
             n, group = n + 1, []
 
-    track = np.zeros(int(duration * rate) + 1, np.float32)
-    for at, name in sounds:
-        x, i = effect(name, rate), max(0, int(at * rate))
-        x = x[:max(0, len(track) - i)]
-        track[i:i + len(x)] += x
-    kit.write_wav(out / "assets/effects.wav", track)
+    kit.write_wav(out / "assets/effects.wav", recorded.track(sounds, duration), recorded.RATE)
 
     fill = {**fill, "PLACES": "\n".join(grounds), "PROPS": "\n".join(clips), "HOSTS": "".join(f'<div id="{r}-at" class="at" data-layout-ignore>{h}</div>' for r, h in rigs.items()),
             "JS": "\n".join(js), "CAPS": "\n".join(caps), "CAP_JS": "\n".join(cap_js), "KEY": "#ffd65c"}
