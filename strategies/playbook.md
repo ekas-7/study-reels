@@ -41,6 +41,8 @@ Check pacing before posting: `python3 strategies/measure_pace.py <reel.mp4>`
 | Opening skit that hides the topic | Integrals (Roblox skit) | 24k |
 | Local tax detail, and a trailer for a longer video | Where your paycheck went | 16k |
 
+Real people's videos, and a check to run before posting: [lessons.md](lessons.md).
+
 ## Pick topics like this
 
 Give each point 0, 1 or 2. Make it if it scores 7 or more.

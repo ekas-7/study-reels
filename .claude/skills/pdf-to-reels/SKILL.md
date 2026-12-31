@@ -74,7 +74,7 @@ phonetic spelling; captions still show `say`. Repeated words go in `say_as` in `
 Check a few points against the slide. Use it as `"src": "charts/<file>.png"` with a caption of one line.
 
 **Shots.** This is the house style for every subject: a reel is a chain of small shots, not one picture with changing text. Read
-`strategies/motion.md` and `strategies/playbook.md` first. Fields and things: "The scenes style" in `docs/SCRIPT.md`. A whole reel written this way: `examples/lottery/script.json`.
+`strategies/motion.md`, `strategies/playbook.md` and `strategies/lessons.md` first. Fields and things: "The scenes style" in `docs/SCRIPT.md`. A whole reel written this way: `examples/lottery/script.json`.
 - Set `"places"` for the subject: `["tech", "classroom"]` for computing, `["shop", "bedroom", "paper"]` for money, `["classroom", "paper"]` otherwise.
 - Beats with a `card` get automatic shots. Write `shots` by hand for the hook, the main example and the last beat of every reel.
 - Hook: `close`, `burst`, `move: push`, a `headline` of two short lines. It is also the cover.

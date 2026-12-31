@@ -31,6 +31,21 @@ Totals from the 20 of our 22 reels that had full data.
 - Two reels got 45% of the views. Both open with big money or a shock.
 - Reach is not interest: the copper mine reached the most people and got no shares and no follows.
 
+## Finance against tech
+
+Views at 15:32 on 31 December 2026.
+
+| | Finance (`midori.explains.finance`) | Tech (`hana.explains.tech`) |
+| --- | --- | --- |
+| Reels | 22 | 3 |
+| Views | Middle reel about 27 | 122, 131 and 152 |
+
+- Tech gets about five times the views per reel. It's a hint, not proof: three reels, and a brand-new account.
+- Finance posted 21 reels in about a day. That may have hurt each one.
+- The new look alone isn't enough. The $2 million reel is in the new look and had 12 views on its first afternoon.
+
+**Next test:** five everyday money reels, one a day (`output/everyday-money/`), made with [lessons.md](lessons.md).
+
 ## Where do people drop off?
 
 **Not known yet.** Instagram's website shows no watch time and no drop-off graph. Look in the reel's insights in the phone app.

@@ -6,6 +6,8 @@ Works for every subject (finance, tech, DSA), so it sits outside those folders. 
 | --- | --- |
 | [playbook.md](playbook.md) | The rules to follow when making a reel |
 | [motion.md](motion.md) | How the viral reels are animated, with timings, and our version |
+| [lessons.md](lessons.md) | Why real people's videos take off, ten lessons and a check before posting |
+| [real-creators.csv](real-creators.csv) | The 76 Shorts by 19 creators behind those lessons |
 | [results.md](results.md) | Our own channel's numbers, and when to continue or stop |
 | [images.md](images.md) | The richer character pictures we need, with prompts |
 | [experiments.md](experiments.md) | What to test next, and how to tell if it worked |
