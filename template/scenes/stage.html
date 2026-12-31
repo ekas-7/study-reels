@@ -1,0 +1,150 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Nunito", sans-serif; font-weight: 900; color: {{INK}}; }
+    #world { position: absolute; inset: 0; transform-origin: 50% 46%; }
+    .place { position: absolute; left: -540px; top: -200px; width: 2160px; height: 2320px; overflow: hidden; z-index: 1; }
+    .place svg { position: absolute; left: 0; top: 0; width: 2160px; height: 2320px; }
+    .burst i { position: absolute; left: -400px; top: -320px; width: 2960px; height: 2960px; border-radius: 50%;
+      background: repeating-conic-gradient({{ACCENT2}} 0 7.5deg, #fff3cf 7.5deg 15deg); }
+    .paper { background: #fffdf7 linear-gradient(#dfe6ee 3px, transparent 3px) 0 0 / 72px 72px; }
+    .paper::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #dfe6ee 3px, transparent 3px) 0 0 / 72px 72px; }
+    .at { position: absolute; left: 0; top: 0; width: 940px; height: 1074px; transform-origin: 50% 100%; opacity: 0; z-index: 3; }
+    .rig { position: absolute; left: 0; top: 0; width: 940px; height: 1074px; transform-origin: 50% 100%;
+      filter: drop-shadow(7px 0 0 #fff) drop-shadow(-7px 0 0 #fff) drop-shadow(0 -7px 0 #fff) drop-shadow(0 10px 16px rgba(20,25,50,.28)); }
+    .pose { position: absolute; left: 0; top: 0; width: 940px; height: 1074px; opacity: 0; }
+
+    .prop { position: absolute; left: 90px; top: 262px; width: 840px; height: 720px; z-index: 2; }
+    .front { z-index: 5; }
+    .mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; text-align: center; }
+    .out { color: #fff; -webkit-text-stroke: 22px {{INK}}; paint-order: stroke fill; }
+    .headline { top: 250px; height: 270px; }
+    .headline .mid { gap: 0; justify-content: flex-start; }
+    .headline span { display: block; font-size: 84px; line-height: 1.12; white-space: nowrap; }
+    .headline span + span { color: {{ACCENT2}}; }
+    .panel { background: #fffdf7; border: 7px solid {{INK}}; border-radius: 34px; box-shadow: 14px 16px 0 rgba(20,25,50,.9); }
+
+    .ticket { width: 780px; padding: 34px 40px 30px; border-top: 0; background: #fffdf7; }
+    .ticket h3 { margin: -34px -40px 26px; padding: 20px; background: {{ACCENT}}; color: #fff; border-radius: 26px 26px 0 0; font-size: 58px; letter-spacing: .12em; }
+    .ticket .balls { display: flex; justify-content: center; gap: 16px; margin-bottom: 20px; }
+    .ticket .balls i { width: 88px; height: 88px; border-radius: 50%; background: {{ACCENT2}}; border: 6px solid {{INK}}; font-style: normal; font-size: 44px; line-height: 76px; }
+    .ticket strong { display: block; font-size: 118px; line-height: 1.05; }
+    .ticket small { display: inline-block; font-size: 46px; margin-top: 8px; padding: 0 12px; }
+    .big-title { line-height: 1.04; text-wrap: balance; } .big-sub { font-size: 62px; line-height: 1.1; } .out mark { color: #ffd65c; background: none; }
+    .card { --k: 1.15; width: 830px; padding: 40px 44px; text-align: left; font-weight: 800; }
+    .card .in { width: 100%; max-height: 100%; display: flex; flex-direction: column; gap: calc(16px * var(--k)); }
+    .card.k-figure .in { max-height: 640px; }
+    .card h1 { font-size: calc(82px * var(--k)); line-height: 1.04; font-weight: 900; letter-spacing: -0.02em; text-wrap: balance; }
+    .card h2 { font-size: calc(46px * var(--k)); line-height: 1.1; font-weight: 900; text-wrap: balance; }
+    .card h3 { font-size: calc(38px * var(--k)); line-height: 1.1; font-weight: 900; }
+    .card p { font-size: calc(38px * var(--k)); line-height: 1.22; }
+    .card .sub { font-size: calc(44px * var(--k)); line-height: 1.2; }
+    .card mark { color: {{ACCENT}}; background: none; }
+    .card ul, .card ol { list-style: none; display: flex; flex-direction: column; gap: calc(14px * var(--k)); }
+    .card li { display: flex; gap: 18px; font-size: calc(42px * var(--k)); line-height: 1.15; text-wrap: pretty; }
+    .card ul .n { flex: none; width: 20px; height: 20px; margin-top: calc(14px * var(--k)); background: {{ACCENT}}; transform: rotate(45deg); }
+    .card ol .n { flex: none; width: 1.35em; height: 1.35em; border-radius: 50%; background: {{INK}}; color: #fffdf7; font-size: .85em; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .card .big { font-size: calc(170px * var(--k)); line-height: .95; font-weight: 900; letter-spacing: -0.03em; color: {{ACCENT}}; }
+    .card .term { font-size: calc(76px * var(--k)); color: {{ACCENT}}; }
+    .card .formula { font-size: calc(60px * var(--k)); line-height: 1.15; font-weight: 900; padding: 14px 22px; border-radius: 14px; background: {{PAPER}}; }
+    .card .legend { font-size: calc(36px * var(--k)); }
+    .card .side { border-radius: 16px; padding: calc(14px * var(--k)) 22px; }
+    .card .side.a { background: {{PAPER}}; }
+    .card .side.b { background: {{INK}}; color: #fffdf7; }
+    .card table { width: 100%; border-collapse: collapse; font-size: calc(36px * var(--k)); line-height: 1.12; }
+    .card th { text-align: left; font-weight: 900; padding: calc(8px * var(--k)) 10px; border-bottom: 5px solid {{INK}}; }
+    .card td { padding: calc(10px * var(--k)) 10px; border-bottom: 2px solid {{INK}}; vertical-align: top; }
+    .card .fig { flex: 1; min-height: 0; width: 100%; object-fit: contain; }
+    .stamp { top: 420px; height: 420px; }
+    .stamp div div { font-size: 104px; line-height: 1; color: #fff; background: #d41f2c; border: 8px solid #fff; outline: 8px solid #d41f2c; padding: 24px 34px; border-radius: 12px; transform-origin: 50% 50%; }
+    .calendar { width: 560px; height: 600px; position: relative; }
+    .calendar h3 { background: {{ACCENT}}; color: #fff; font-size: 64px; padding: 22px; border-radius: 26px 26px 0 0; }
+    .calendar .n { position: absolute; left: 0; right: 0; top: 150px; font-size: 330px; line-height: 1.2; opacity: 0; }
+    .sum { padding: 40px 50px; width: 800px; }
+    .sum div { line-height: 1.22; white-space: nowrap; }
+    .sum div:last-child { color: {{ACCENT}}; border-top: 9px solid {{INK}}; margin-top: 12px; padding-top: 12px; }
+    .coins { flex-direction: row !important; gap: 40px !important; }
+    .coins figure { width: 390px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+    .coin { width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe9a6, #f2b84b 62%, #d9942a); border: 14px solid #8a5a12; display: flex; align-items: center; justify-content: center; font-size: 100px; color: #5b3906; }
+    .coins figcaption { font-size: 60px; line-height: 1.05; white-space: nowrap; }
+    .quiz { width: 800px; padding: 32px 38px 38px; }
+    .quiz h3 { font-size: 60px; line-height: 1.08; margin-bottom: 24px; }
+    .quiz .opt { display: flex; align-items: center; gap: 24px; font-size: 64px; line-height: 1; padding: 20px 24px; border: 6px solid {{INK}}; border-radius: 22px; margin-top: 18px; background: #fff; text-align: left; }
+    .quiz .opt b { width: 74px; height: 74px; border-radius: 50%; background: {{INK}}; color: #fff; text-align: center; font-size: 46px; line-height: 74px; flex: none; }
+    .quiz .time { height: 26px; border-radius: 13px; background: #e4e0d6; margin-top: 28px; overflow: hidden; }
+    .quiz .time i { display: block; height: 100%; border-radius: 13px; background: {{ACCENT}}; transform-origin: 0 50%; }
+    .bars { width: 830px; height: 640px; padding: 30px 34px; position: relative; }
+    .bars h3 { font-size: 54px; line-height: 1.1; }
+    .bars .row { position: absolute; left: 34px; right: 34px; bottom: 100px; height: 390px; display: flex; align-items: flex-end; gap: 7px; }
+    .bars .row i { flex: 1; height: 390px; background: {{ACCENT2}}; border-radius: 8px 8px 0 0; transform-origin: 50% 100%; position: relative; }
+    .bars .row i:first-child, .bars .row i:last-child { background: {{ACCENT}}; }
+    .bars p { position: absolute; bottom: 26px; font-size: 44px; }
+    .bars .a { left: 34px; } .bars .b { right: 34px; }
+    .count { position: relative; width: 840px; height: 210px; }
+    .count span { position: absolute; left: 0; right: 0; top: 0; font-size: 168px; line-height: 210px; opacity: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .countlabel { font-size: 70px; line-height: 1.1; }
+    .sticker div div { white-space: nowrap; line-height: 1.08; background: {{ACCENT2}}; border: 8px solid {{INK}}; border-radius: 34px; padding: 34px 40px; box-shadow: 12px 14px 0 {{INK}}; }
+  </style>
+  <div id="root" data-composition-id="stage" data-width="1080" data-height="1920" data-layout-ignore>
+    <div id="world" data-layout-ignore>
+      {{PLACES}}
+      {{PROPS}}
+      {{HOSTS}}
+    </div>
+  </div>
+  <script>
+    document.fonts.ready.then(() => {
+    // Shrink a crowded card until it fits above the captions.
+    document.querySelectorAll("#world .card").forEach((c) => {
+      const box = c.firstElementChild;
+      for (let k = 1.15; k >= 0.78 && (box.scrollHeight > 600 || box.scrollWidth > box.clientWidth + 1); k -= 0.03) c.style.setProperty("--k", k.toFixed(2));
+    });
+    const tl = gsap.timeline({ paused: true });
+    const from = (id, a, b, t) => tl.fromTo(id, a, { ...b, immediateRender: false }, t);
+    const still = { x: 0, y: 0, scale: 1, rotation: 0, filter: "none" };
+
+    // ---- camera: how one shot becomes the next. Each leaves fast and lands on a long tail.
+    function enter(how, t) {
+      if (how === "whip") {
+        tl.to("#world", { x: -430, filter: "blur(18px)", duration: 0.12, ease: "power3.in" }, t - 0.12);
+        tl.set("#world", still, t);
+        from("#world", { x: 430, filter: "blur(18px)" }, { x: 0, filter: "blur(0px)", duration: 0.24, ease: "power4.out" }, t);
+      } else if (how === "zoom") {
+        tl.to("#world", { scale: 1.55, filter: "blur(14px)", duration: 0.14, ease: "power3.in" }, t - 0.14);
+        tl.set("#world", still, t);
+        from("#world", { scale: 1.3, filter: "blur(12px)" }, { scale: 1, filter: "blur(0px)", duration: 0.24, ease: "power4.out" }, t);
+      } else if (how === "blur") {
+        tl.set("#world", still, t);
+        from("#world", { filter: "blur(20px)" }, { filter: "blur(0px)", duration: 0.15, ease: "power2.out" }, t);
+      } else tl.set("#world", still, t);
+    }
+    function drift(a, b, t, d) { from("#world", { scale: a }, { scale: b, duration: d, ease: "sine.in" }, t); }
+    function shake(t) { [16, -13, 9, -6, 3, 0].forEach((x, i) => tl.set("#world", { x, y: -x * 0.6 }, t + i * 0.035)); }
+
+    // ---- hosts
+    function pose(rig, name, t) {
+      tl.set(`[id^='${rig}-pose-']`, { opacity: 0 }, t);
+      tl.set(`#${rig}-pose-${name}`, { opacity: 1 }, t);
+      if (name === "idle-2" || !/^(idle|happy)/.test(name)) tl.set(`[id^='${rig}-mouth-']`, { opacity: 0 }, t);
+    }
+    function lip(id, on, t) { tl.set("#" + id, { opacity: on }, t); }
+    function place(rig, x, y, scale, rotation, t) { tl.set(`#${rig}-at`, { x, y, scale, rotation, opacity: 1 }, t); }
+    function hide(rig, t) { tl.set(`#${rig}-at`, { opacity: 0 }, t); }
+    function hop(rig, t) {
+      tl.set("#" + rig, { y: 0, scaleX: 1, scaleY: 1 }, t);
+      from("#" + rig, { scaleY: 0.955, scaleX: 1.02 }, { scaleY: 1, scaleX: 1, duration: 0.26, ease: "back.out(2.6)" }, t);
+    }
+    function rise(rig, t) { from("#" + rig, { y: 520 }, { y: 0, duration: 0.3, ease: "back.out(1.5)" }, t); }
+    function nod(rig, t) { from("#" + rig, { y: -11 }, { y: 0, duration: 0.2, ease: "power2.out" }, t); }
+
+    // ---- things
+    function drop(id, t, r) { from(id, { y: -620, rotation: r * 4, opacity: 1 }, { y: 0, rotation: r, duration: 0.42, ease: "back.out(1.3)" }, t); }
+    function slam(id, t, r) { from(id, { scale: 3.2, rotation: r - 14, opacity: 0 }, { scale: 1, rotation: r, opacity: 1, duration: 0.15, ease: "power4.in" }, t); }
+    function popin(id, t) { from(id, { scale: 0.4, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(2)" }, t); }
+    function later(id, t0, t) { tl.set(id, { opacity: 0 }, t0); popin(id, t); }
+    function flip(sel, i, t) { tl.set(sel, { opacity: 0 }, t); tl.set(`${sel}[data-n="${i}"]`, { opacity: 1 }, t); }
+    {{JS}}
+    tl.set({}, {}, {{DURATION}});
+    window.__timelines["stage"] = tl;
+    });
+  </script>
+</template>

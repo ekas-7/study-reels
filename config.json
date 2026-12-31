@@ -2,10 +2,12 @@
   "host": "midori",
   "partner": "hana",
   "voices": "anime",
+  "style": "scenes",
   "say_as": {},
   "series_bars": false,
   "max_seconds": 50,
   "music_volume": 0.09,
+  "loudness": -11,
   "voice_sets": {
     "anime": {"lead": {"voice": "jf_nezumi", "pitch": 1, "speed": 1.12}, "partner": {"voice": "jf_alpha", "pitch": 1.5, "speed": 1.2}},
     "bright": {"lead": {"voice": "af_heart", "pitch": 3.5, "speed": 1.05}, "partner": {"voice": "af_jessica", "pitch": 4.5, "speed": 1.18}},

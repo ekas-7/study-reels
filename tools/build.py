@@ -4,6 +4,7 @@ usage: build.py work/notes [reel ids...]
 """
 import html, json, pathlib, re, shutil, subprocess, sys, wave
 import numpy as np
+import scenes
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RATE, GAP, REPLY_GAP, LEAD, TAIL = 24000, .26, .14, .12, .9  # A reply comes in faster than the next thought.
@@ -218,6 +219,20 @@ def host_script(beats, rig, flap):
 
 # ---------- reel ----------
 
+def mouth_patch(config, name):
+    m = config["hosts"][name].get("mouth")  # x, y, half width, half height, happy frame's offset, in 480 px sprite pixels
+    return m and dict(zip(("x", "y", "rx", "ry", "dx", "dy"), (round(v * 940 / 480, 1) for v in m)))
+
+
+def finish(out, rid, who, cast, beats, duration, config, extra=""):
+    (out / "hyperframes.json").write_text(json.dumps({"$schema": "https://hyperframes.heygen.com/schema/hyperframes.json",
+        "paths": {"blocks": "compositions", "components": "compositions/components", "assets": "assets"}, "authoringSkill": "hyperframes"}))
+    (out / "timeline.json").write_text(json.dumps({"duration": duration, "host": who, "cast": cast, "beats": [
+        {"start": b["start"], "end": b["end"], "who": b["who"], "say": b["say"], "card": b.get("card", {}), "shots": b.get("shots", []), "covers": b.get("covers", [])} for b in beats]}, indent=1))
+    note = "  LONG: split it" if duration > config["max_seconds"] else ""
+    print(f"reel {rid}: {duration:5.1f}s, {len(beats)} beats, {" + ".join(cast.values())}{extra}{note}")
+
+
 def build(work, script, reel, voice, config, total):
     rid, out = reel["id"], work / "reels" / reel["id"]
     assets = out / "assets"
@@ -245,7 +260,7 @@ def build(work, script, reel, voice, config, total):
             t += REPLY_GAP - GAP
         beats.append({**b, "who": role, "start": t if beats else 0, "voice": t, "voice_end": t + v["duration"], "mood": b.get("mood", "idle"),
                       "words": v["words"], "mouth": v["mouth"], "mouth_fps": v["mouth_fps"], "wav": work / "voice" / f"{k}.wav"})
-        t += v["duration"] + GAP
+        t += v["duration"] + GAP + b.get("hold", 0)
     duration = round(t - GAP + TAIL, 2)
     for a, b in zip(beats, beats[1:]):
         a["end"] = b["start"]
@@ -259,6 +274,18 @@ def build(work, script, reel, voice, config, total):
     write_wav(assets / "music.wav", music(duration, int(re.sub(r"\D", "", rid) or 1)))
     write_wav(assets / "pop.wav", pop())
     shutil.copy(ROOT / "template/gsap.min.js", assets / "gsap.min.js")
+
+    if (reel.get("style") or script.get("style") or config["style"]) == "scenes":
+        rigs, flaps = {}, {}
+        for rig, name in cast.items():
+            m = mouth_patch(config, name)
+            rigs[rig], flaps[rig] = rig_html(rig, host_frames(name, assets, rig), m, True), bool(m)
+        fill = {"DURATION": f"{duration:.2f}", "TITLE": esc(reel["title"]), "MUSIC": str(config["music_volume"]),
+                **{k.upper(): theme[k] for k in ("accent", "accent2", "paper", "ink")}}
+        places = reel.get("places") or script.get("places") or ["paper"]
+        n = scenes.write(sys.modules[__name__], work, out, beats, duration, places, rigs, flaps, fill)
+        finish(out, rid, who, cast, beats, duration, config, f", {n} shots")
+        return
 
     # Cards. A beat with no card keeps the previous one up.
     groups, figures = [], []
@@ -315,8 +342,7 @@ def build(work, script, reel, voice, config, total):
 
     rigs, moves = [], []
     for rig, name in cast.items():
-        m = config["hosts"][name].get("mouth")  # x, y, half width, half height, happy frame's offset, in 480 px sprite pixels
-        m = m and dict(zip(("x", "y", "rx", "ry", "dx", "dy"), (round(v * 940 / 480, 1) for v in m)))
+        m = mouth_patch(config, name)
         rigs.append(rig_html(rig, host_frames(name, assets, rig), m, rig == beats[0]["who"]))
         moves.append(host_script(beats, rig, bool(m)))
     fill = {
@@ -333,12 +359,7 @@ def build(work, script, reel, voice, config, total):
         text = (ROOT / "template" / pathlib.Path(name).name).read_text()
         text = re.sub(r"\{\{(\w+)\}\}", lambda x: fill[x[1]], text)
         (out / name).write_text(text)
-    (out / "hyperframes.json").write_text(json.dumps({"$schema": "https://hyperframes.heygen.com/schema/hyperframes.json",
-        "paths": {"blocks": "compositions", "components": "compositions/components", "assets": "assets"}, "authoringSkill": "hyperframes"}))
-    (out / "timeline.json").write_text(json.dumps({"duration": duration, "host": who, "cast": cast, "beats": [
-        {"start": b["start"], "end": b["end"], "who": b["who"], "say": b["say"], "card": b.get("card", {}), "covers": b.get("covers", [])} for b in beats]}, indent=1))
-    note = "  LONG: split it" if duration > config["max_seconds"] else ""
-    print(f"reel {rid}: {duration:5.1f}s, {len(beats)} beats, {" + ".join(cast.values())}{note}")
+    finish(out, rid, who, cast, beats, duration, config)
 
 
 def main():

@@ -42,6 +42,54 @@ a new viewer should not feel they missed something.
 | `table` | `title`?, `head`, `rows` | 3 columns, 4 rows |
 | `figure` | `src` such as `figures/p02-1.png` or your own `charts/name.png`, `caption`? | Readable on a phone |
 
+## The scenes style
+
+The default for every subject (`"style"` in `config.json`): a chain of shots with new framings, places, moving objects and quick transitions.
+Why it works: [strategies/motion.md](../strategies/motion.md). `"style": "cards"` in a script or reel gives the older look, one host under one card.
+
+Beats with only a `card` get their shots automatically: her face for hooks and reactions, then beside the card. Write `shots` yourself for
+the hook, the main example and the ending, where objects should act out the sentence. A whole reel written by hand: [examples/lottery/script.json](../examples/lottery/script.json).
+
+```json
+{"who": "lead", "say": "You're not a millionaire.", "keys": ["not"], "shots": [
+  {"look": "close", "place": "shop", "enter": "whip"},
+  {"at": "millionaire", "look": "right", "show": [{"type": "stamp", "lines": ["NOT A", "MILLIONAIRE"]}]}]}
+```
+
+| Beat field | Meaning |
+| --- | --- |
+| `shots` | In order. The first starts with the beat, the others when the voice says `at` |
+| `keys` | Caption words to colour. Numbers always are |
+| `hold` | Extra seconds of silence after the line, for a quiz |
+
+| Shot field | Values |
+| --- | --- |
+| `at` | A word of the line, as written in `say`. Needed from the second shot on |
+| `look` | `close` (default), `mid`, `left`, `right`, `peek`, `duo`, `none` |
+| `enter` | `cut` (default), `blur`, `whip`, `zoom` |
+| `place` | `shop`, `bedroom`, `classroom`, `tech`, `paper`, `burst`. Stays until changed |
+| `move` | `push` or `pull`: a slow camera move |
+| `mood`, `who` | Only for this shot. In a `duo`, `other` is the mood of the one who is silent |
+| `show` | A list of things, or `"keep"` for the ones already there |
+| `reveal` | `true` shows the quiz answer |
+
+| Thing | Fields |
+| --- | --- |
+| `headline` | `lines` (2). In front of her, for the first shot |
+| `ticket` | `title`, `numbers`, `value`, `small`, `mark`? (the word that highlights `small`) |
+| `stamp`, `sticker` | `lines` |
+| `calendar` | `title`, `to`: counts up from 1 |
+| `sum` | `lines`, appearing one by one; the last is the result |
+| `coins` | `left`, `right`: each `value`, `label`; `scale` of the right one at the word `at`; `first`: size of both before that |
+| `quiz` | `question`, `options` (3), `answer` (0, 1 or 2) |
+| `bars` | `title`, `values`, `first`, `last` |
+| `count` | `label`, `from`, `to`: rolls to the number |
+| Any card type below | The same fields as the card. Items appear when she says them |
+
+`"places": ["tech", "classroom"]` in the script or a reel sets the places the automatic shots take turns with. Without it they use `paper`.
+
+The coverage check reads the words in `shots` as well as in `card`. A reel that comes from no PDF has nothing to cover: use `./reels build`, then `./reels render-one`.
+
 ## visual.json
 
 What diagrams, scans and handwriting say, one fact per string, keyed by the id marked READ BY EYE in `units.md`. Each string becomes

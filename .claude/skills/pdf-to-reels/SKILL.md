@@ -73,8 +73,20 @@ phonetic spelling; captions still show `say`. Repeated words go in `say_as` in `
 `work/<name>/charts/` (extract empties `figures/`): thick lines, 3 to 5 labels of 50 px or more, the reel's colours, background `#fffdf7`.
 Check a few points against the slide. Use it as `"src": "charts/<file>.png"` with a caption of one line.
 
+**Shots.** This is the house style for every subject: a reel is a chain of small shots, not one picture with changing text. Read
+`strategies/motion.md` and `strategies/playbook.md` first. Fields and things: "The scenes style" in `docs/SCRIPT.md`. A whole reel written this way: `examples/lottery/script.json`.
+- Set `"places"` for the subject: `["tech", "classroom"]` for computing, `["shop", "bedroom", "paper"]` for money, `["classroom", "paper"]` otherwise.
+- Beats with a `card` get automatic shots. Write `shots` by hand for the hook, the main example and the last beat of every reel.
+- Hook: `close`, `burst`, `move: push`, a `headline` of two short lines. It is also the cover.
+- A new shot every 1.5 to 2 seconds, on a word. `cut` for most, `whip` or `zoom` only when the place or the speaker changes.
+- The object acts out the sentence: a sum adds up, a coin shrinks, a stamp lands, a number rolls. If a subject needs a thing that doesn't
+  exist yet, add it to `thing()` in `tools/scenes.py` and to the table in `docs/SCRIPT.md`.
+- One `quiz` per reel where the notes allow it, with `hold` of about 1.3 so the viewer can answer, then a shot with `reveal`.
+- Last shot: `duo`, with a `sticker` that says who to send it to.
+- Colour one or two caption words a beat with `keys`.
+
 **covers.** List the units a beat really teaches. All of a unit's numbers and acronyms and most of its key words must be in that beat's
-speech or card. Split a dense unit over several beats that each claim it. Headings count: name the topic.
+speech, card or shots. Split a dense unit over several beats that each claim it. Headings count: name the topic.
 
 ## 4. Check
 `./reels cover <name>` until it reports 100%. Fix the script, never the checker.
@@ -82,7 +94,7 @@ Then compare the script with the page images yourself, page by page: is each poi
 nothing twisted by the shortening? Fix what you find.
 
 ## 5. Build and look
-`./reels build <name>`, then `./reels look <name> 01` for each reel, and read the PNGs. Look for cards too full, wrong mood,
+`./reels build <name>`, then `./reels look <name> 01` for each reel, and read the PNGs. Look for cards too full, captions over a face, text cut off, wrong mood,
 reveals out of step. A reel over 50 seconds: split it.
 
 ## 6. Render and verify

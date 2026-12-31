@@ -3,7 +3,7 @@
 usage: coverage.py work/notes            check script.json against the PDF units
        coverage.py work/notes --final    also check the rendered reels, by listening to them with whisper
 
-A unit passes when a beat claims it in "covers" AND that beat (speech + card) really contains
+A unit passes when a beat claims it in "covers" AND that beat (speech + screen) really contains
 all its numbers and acronyms and at least 70% of its key words. Claiming alone is not enough.
 """
 import json, os, pathlib, re, shutil, subprocess, sys, tempfile
@@ -69,6 +69,16 @@ def flat(x):
     return str(x)
 
 
+def screen(beat):
+    """The words a beat puts on screen: its card, or the things its shots show."""
+    out = [flat(beat.get("card", {}))]
+    for shot in beat.get("shots", []):
+        for thing in shot.get("show", []) if shot.get("show") != "keep" else []:
+            # Leave out settings, which nobody sees: which word starts it, how big a coin is, the height of the bars.
+            out.append(flat({k: v for k, v in thing.items() if k not in ("at", "mark", "scale", "answer") and not (thing["type"], k) in (("bars", "values"), ("coins", "first"))}))
+    return " ".join(out)
+
+
 def load_units(work):
     data = json.loads((work / "units.json").read_text())
     path = work / "visual.json"
@@ -100,7 +110,7 @@ def check(work):
             for uid in beat.get("covers", []):
                 if uid not in known:
                     errors.append(f"reel {reel['id']} beat {i} claims unknown unit {uid}")
-                claims.setdefault(uid, []).append((reel["id"], i, beat["say"] + " " + flat(beat.get("card", {}))))
+                claims.setdefault(uid, []).append((reel["id"], i, beat["say"] + " " + screen(beat)))
     rows = []
     for u in units:
         got = claims.get(u["id"], [])
@@ -122,6 +132,7 @@ def check(work):
 def listen(work, script):
     """Transcribe each finished reel and compare with its script."""
     name, results = work.name, []
+    look = lambda b: (b.get("card", {}), b.get("shots", []), b.get("who", "lead"))
     whisper = shutil.which("whisper-cli")
     model = pathlib.Path.home() / ".cache/hyperframes/whisper/models/ggml-small.en.bin"
 
@@ -131,7 +142,7 @@ def listen(work, script):
             return reel["id"], None, f"{path} does not exist"
         built = json.loads((work / "reels" / reel["id"] / "timeline.json").read_text())
         spoken_now = [b["say"] for b in reel["beats"]]
-        if [b["say"] for b in built["beats"]] != spoken_now or [(b["card"], b.get("who", "lead")) for b in built["beats"]] != [(b.get("card", {}), b.get("who", "lead")) for b in reel["beats"]]:
+        if [b["say"] for b in built["beats"]] != spoken_now or [look(b) for b in built["beats"]] != [look(b) for b in reel["beats"]]:
             return reel["id"], None, "was rendered from an older script: build and render it again"
         if path.stat().st_mtime < (work / "reels" / reel["id"] / "timeline.json").stat().st_mtime:
             return reel["id"], None, "is older than its build: render it again"

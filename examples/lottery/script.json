@@ -1,0 +1,455 @@
+{
+ "title": "You won $2 million",
+ "credit": "Example adapted from MIT OpenCourseWare 15.401 Finance Theory I, Andrew W. Lo, CC BY-NC-SA 4.0",
+ "style": "scenes",
+ "host": "midori",
+ "partner": "hana",
+ "reels": [
+  {
+   "id": "01",
+   "title": "You won $2 million. You're not a millionaire",
+   "beats": [
+    {
+     "who": "partner",
+     "mood": "happy",
+     "say": "Two million dollars! I'm rich!",
+     "keys": [
+      "two",
+      "million",
+      "rich"
+     ],
+     "shots": [
+      {
+       "look": "close",
+       "place": "burst",
+       "move": "push",
+       "show": [
+        {
+         "type": "headline",
+         "lines": [
+          "SHE WON THE LOTTERY",
+          "$2,000,000"
+         ]
+        }
+       ]
+      },
+      {
+       "at": "I'm",
+       "look": "mid",
+       "place": "shop",
+       "enter": "zoom",
+       "show": [
+        {
+         "type": "ticket",
+         "title": "LUCKY LOTTO",
+         "numbers": [
+          7,
+          12,
+          23,
+          31,
+          40
+         ],
+         "value": "$2,000,000",
+         "small": "paid $100,000 a year"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mood": "idle",
+     "say": "You're not a millionaire.",
+     "keys": [
+      "not"
+     ],
+     "shots": [
+      {
+       "look": "close",
+       "place": "shop",
+       "enter": "whip",
+       "show": []
+      },
+      {
+       "at": "millionaire",
+       "look": "right",
+       "show": [
+        {
+         "type": "ticket",
+         "title": "LUCKY LOTTO",
+         "numbers": [
+          7,
+          12,
+          23,
+          31,
+          40
+         ],
+         "value": "$2,000,000",
+         "small": "paid $100,000 a year"
+        },
+        {
+         "type": "stamp",
+         "lines": [
+          "NOT A",
+          "MILLIONAIRE"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "who": "partner",
+     "mood": "patted",
+     "say": "Excuse me?!",
+     "shots": [
+      {
+       "look": "close",
+       "place": "burst",
+       "enter": "cut",
+       "move": "push"
+      }
+     ]
+    },
+    {
+     "mood": "working",
+     "say": "Read the ticket. It pays 100,000 a year, for 20 years.",
+     "shots": [
+      {
+       "look": "left",
+       "place": "shop",
+       "enter": "whip",
+       "show": [
+        {
+         "type": "ticket",
+         "title": "LUCKY LOTTO",
+         "numbers": [
+          7,
+          12,
+          23,
+          31,
+          40
+         ],
+         "value": "$2,000,000",
+         "small": "paid $100,000 a year",
+         "mark": "pays"
+        }
+       ]
+      },
+      {
+       "at": "for",
+       "look": "right",
+       "mood": "idle",
+       "place": "paper",
+       "enter": "blur",
+       "show": [
+        {
+         "type": "calendar",
+         "title": "YEAR",
+         "to": 20
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "who": "partner",
+     "mood": "thinking",
+     "say": "20 times 100,000. That's still two million!",
+     "keys": [
+      "two",
+      "million",
+      "rich"
+     ],
+     "shots": [
+      {
+       "look": "left",
+       "place": "paper",
+       "enter": "cut",
+       "show": [
+        {
+         "type": "sum",
+         "lines": [
+          "20 years",
+          "× $100,000",
+          "= $2,000,000"
+         ]
+        }
+       ]
+      },
+      {
+       "at": "still",
+       "look": "close",
+       "mood": "happy",
+       "enter": "zoom",
+       "place": "burst"
+      }
+     ]
+    },
+    {
+     "mood": "idle",
+     "say": "Not today. Money later is worth less than money now.",
+     "keys": [
+      "less",
+      "today"
+     ],
+     "shots": [
+      {
+       "look": "close",
+       "place": "bedroom",
+       "enter": "whip",
+       "move": "push"
+      },
+      {
+       "at": "money",
+       "look": "left",
+       "mood": "idle",
+       "place": "bedroom",
+       "enter": "cut",
+       "show": [
+        {
+         "type": "coins",
+         "at": "less",
+         "scale": 0.42,
+         "left": {
+          "value": "$100",
+          "label": "now"
+         },
+         "right": {
+          "value": "$100",
+          "label": "in 20 years"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "mood": "happy",
+     "say": "Because money you have now can grow. Say, 10 percent a year.",
+     "keys": [
+      "grow"
+     ],
+     "shots": [
+      {
+       "look": "right",
+       "place": "paper",
+       "enter": "blur",
+       "show": [
+        {
+         "type": "coins",
+         "at": "grow",
+         "first": 0.72,
+         "scale": 1.0,
+         "left": {
+          "value": "$100",
+          "label": "today"
+         },
+         "right": {
+          "value": "$110",
+          "label": "next year"
+         }
+        }
+       ]
+      },
+      {
+       "at": "say",
+       "look": "mid",
+       "mood": "idle",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "mood": "thinking",
+     "say": "So your last cheque. What's it worth today?",
+     "keys": [
+      "last",
+      "today"
+     ],
+     "hold": 1.3,
+     "shots": [
+      {
+       "look": "close",
+       "place": "bedroom",
+       "enter": "whip"
+      },
+      {
+       "at": "What's",
+       "look": "right",
+       "enter": "cut",
+       "place": "paper",
+       "show": [
+        {
+         "type": "quiz",
+         "question": "Cheque number 20: worth today?",
+         "options": [
+          "$100,000",
+          "$50,000",
+          "under $15,000"
+         ],
+         "answer": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "who": "partner",
+     "mood": "happy",
+     "say": "Fifty thousand?",
+     "shots": [
+      {
+       "look": "left",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "mood": "idle",
+     "say": "Not even fifteen.",
+     "keys": [
+      "fifteen"
+     ],
+     "shots": [
+      {
+       "look": "right",
+       "show": "keep",
+       "reveal": true
+      }
+     ]
+    },
+    {
+     "who": "partner",
+     "mood": "patted",
+     "say": "My money!",
+     "shots": [
+      {
+       "look": "close",
+       "place": "burst",
+       "enter": "zoom",
+       "move": "push"
+      }
+     ]
+    },
+    {
+     "mood": "working",
+     "say": "The longer you wait, the smaller each cheque gets.",
+     "keys": [
+      "smaller"
+     ],
+     "shots": [
+      {
+       "look": "left",
+       "place": "paper",
+       "enter": "whip",
+       "show": [
+        {
+         "type": "bars",
+         "title": "Each cheque, worth today",
+         "values": [
+          90909,
+          82645,
+          75131,
+          68301,
+          62092,
+          56447,
+          51316,
+          46651,
+          42410,
+          38554,
+          35049,
+          31863,
+          28966,
+          26333,
+          23939,
+          21763,
+          19784,
+          17986,
+          16351,
+          14864
+         ],
+         "first": "Year 1",
+         "last": "Year 20"
+        }
+       ]
+      },
+      {
+       "at": "smaller",
+       "look": "right",
+       "mood": "idle",
+       "show": "keep"
+      }
+     ]
+    },
+    {
+     "mood": "idle",
+     "say": "Add up all 20, and you won 851,356 dollars.",
+     "shots": [
+      {
+       "look": "close",
+       "place": "bedroom",
+       "enter": "cut"
+      },
+      {
+       "at": "you",
+       "look": "mid",
+       "mood": "idle",
+       "place": "burst",
+       "enter": "zoom",
+       "show": [
+        {
+         "type": "count",
+         "label": "REALLY WORTH",
+         "from": 2000000,
+         "to": 851356
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "who": "partner",
+     "mood": "worried",
+     "say": "So I'm not a millionaire.",
+     "keys": [
+      "not"
+     ],
+     "shots": [
+      {
+       "look": "close",
+       "place": "bedroom",
+       "enter": "blur",
+       "move": "pull"
+      }
+     ]
+    },
+    {
+     "mood": "happy",
+     "say": "You're still paying for dinner.",
+     "keys": [
+      "dinner"
+     ],
+     "hold": 0.5,
+     "shots": [
+      {
+       "look": "duo",
+       "mood": "happy",
+       "other": "worried",
+       "place": "shop",
+       "enter": "whip",
+       "show": [
+        {
+         "type": "sticker",
+         "lines": [
+          "Send this to a friend",
+          "who plays the lottery"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

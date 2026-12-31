@@ -50,7 +50,8 @@ To see it work without writing anything, run the included example:
 | Page | For |
 | --- | --- |
 | [Setup](docs/SETUP.md) | Installing, and fixing common errors |
-| [Script format](docs/SCRIPT.md) | Every field of `script.json`: speakers, moods, cards |
+| [Script format](docs/SCRIPT.md) | Every field of `script.json`: speakers, moods, cards, and the `scenes` style |
+| [Strategies](strategies/README.md) | What makes anime-hosted reels go viral: topics, motion, images, tests |
 | [Voices](docs/VOICES.md) | Switching voice pairs, tuning pitch and speed |
 | [Characters](docs/CHARACTERS.md) | Changing hosts, and making your own (with the image prompt) |
 | [How it works](docs/HOW_IT_WORKS.md) | The code, the coverage rules and their limits |

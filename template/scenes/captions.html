@@ -1,0 +1,19 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Nunito", sans-serif; font-weight: 900; }
+    .cap { position: absolute; left: 90px; width: 840px; height: 130px; }
+    .cap > div { height: 130px; display: flex; align-items: center; justify-content: center; gap: .26em; white-space: nowrap; color: #fff;
+      -webkit-text-stroke: 20px {{INK}}; paint-order: stroke fill; letter-spacing: 0; }
+    .cap b { color: {{KEY}}; font-weight: 900; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    {{CAPS}}
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    function pop(id, t) { tl.fromTo(id, { scale: 0.78 }, { scale: 1, duration: 0.13, ease: "back.out(2.4)" }, t); }
+    {{CAP_JS}}
+    tl.set({}, {}, {{DURATION}});
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

@@ -28,6 +28,9 @@ This fits what the viral reels show: a decision, a shock or a worry beats an abs
 
 Make at least 3 reels per test.
 
+The first `scenes` reel, ["You won $2 million"](https://www.instagram.com/reel/Dhm4Ca1sQOE/), went up on 31 December 2026. It changes the topic **and** the look,
+so it can't show which one helped. The cards reels posted 1 to 5 January are its comparison.
+
 ## Opening lines ready to use
 
 1. "You won 2 million dollars. You're not a millionaire." (value of money over time)

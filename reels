@@ -40,6 +40,7 @@ case $cmd in
     dir="work/$1/reels/$2"
     (cd "$dir" && "$HF" check --json > check.json 2>check.log) || { echo "reel $2 failed its layout check, see $dir/check.json"; exit 1; }
     (cd "$dir" && "$HF" render --quality looks -o out.mp4 > render.log 2>&1) || { tail -15 "$dir/render.log"; exit 1; }
+    $PY tools/loud.py "$dir/out.mp4"
     mv "$dir/out.mp4" "output/$1/reel-$2.mp4"
     echo "output/$1/reel-$2.mp4" ;;
   example)

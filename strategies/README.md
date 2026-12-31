@@ -5,6 +5,7 @@ Works for every subject (finance, tech, DSA), so it sits outside those folders. 
 | File | What it's for |
 | --- | --- |
 | [playbook.md](playbook.md) | The rules to follow when making a reel |
+| [motion.md](motion.md) | How the viral reels are animated, with timings, and our version |
 | [images.md](images.md) | The richer character pictures we need, with prompts |
 | [experiments.md](experiments.md) | What to test next, and how to tell if it worked |
 | [viral-reels.csv](viral-reels.csv) | 24 anime-hosted reels with views, shares, length, pacing and strategy |

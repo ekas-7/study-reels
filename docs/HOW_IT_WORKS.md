@@ -20,7 +20,7 @@ committed, so copy those two somewhere safe if you want to keep them.
 Each sentence, bullet, heading and table row in the PDF is a numbered unit. A unit is covered when:
 
 1. a beat lists it in `covers`, and
-2. that beat's speech and card contain **all** its numbers and acronyms, and at least 70% of its other key words.
+2. that beat's speech and screen (its card, or what its shots show) contain **all** its numbers and acronyms, and at least 70% of its other key words.
 
 The gate also fails if a diagram, a formula or a scanned page has not been read, or if the PDF has words that ended up in no unit. Running headers,
 footers and page numbers are left out and listed at the end of `coverage.md`.
@@ -45,4 +45,6 @@ Claude compare the script with the pages, and why a person should look before pu
 - Lip-sync swaps only the mouth between two frames, following the loudness of the voice 12 times a second.
 - A reply comes in 0.14 s after the other speaker; the same speaker pauses 0.26 s. Both are at the top of `tools/build.py`.
 - The music is a quiet synthesised loop made by `tools/build.py`, so there is nothing to license. `music_volume` 0 turns it off.
+- `tools/loud.py` sets every finished reel to `loudness` in `config.json` (-11 LUFS, a bit louder than most platforms play). Effects are made in `effect()` in `tools/scenes.py`.
+- The `scenes` style, the default, is drawn by `tools/scenes.py` with `template/scenes/`: places, moving things and sound effects are all made in code.
 - To change the look, edit `template/`, not `work/<name>/reels/`, which is overwritten on every build.
