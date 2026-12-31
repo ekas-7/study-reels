@@ -224,7 +224,7 @@ def thing(p, n, r, kit, figures, sounds):
         js.append(f'popin("{me} .bars",{t});')
         for i, x in enumerate(v):
             at = t + .4 + i * .055
-            js.append(f'tl.to("{me} .row i:nth-child({i + 1})",{{scaleY:{x / top:.4f},duration:.34,ease:"power3.out"}},{at:.3f});')
+            js.append(f'tl.fromTo("{me} .row i:nth-child({i + 1})",{{scaleY:0}},{{scaleY:{x / top:.4f},duration:.34,ease:"power3.out"}},{at:.3f});')
             if i % 2:
                 sounds.append((at, "tick"))
     elif kind == "count":
