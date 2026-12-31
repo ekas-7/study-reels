@@ -8,10 +8,16 @@ Works for every subject (finance, tech, DSA), so it sits outside those folders. 
 | [motion.md](motion.md) | How the viral reels are animated, with timings, and our version |
 | [lessons.md](lessons.md) | Why real people's videos take off, ten lessons and a check before posting |
 | [real-creators.csv](real-creators.csv) | The 76 Shorts by 19 creators behind those lessons |
+| **[growth-plan.md](growth-plan.md)** | **Start here.** What to post in January, how we learn from it, and when to stop |
+| [log-template.csv](log-template.csv) | Copy to `output/analytics/log.csv`, add your numbers, then run `./reels rank` |
+| [research/](research) | The seven reports behind the plan: algorithm, frequency, retention, marketing, similar accounts, finance and tech topics |
+| [arena/](arena/results.md) | How three plans competed, and what that changed |
+| [trends.md](trends.md) | What's going viral in tech now, and the next reels to make |
 | [results.md](results.md) | Our own channel's numbers, and when to continue or stop |
 | [images.md](images.md) | The richer character pictures we need, with prompts |
 | [experiments.md](experiments.md) | What to test next, and how to tell if it worked |
 | [viral-reels.csv](viral-reels.csv) | 24 anime-hosted reels with views, shares, length, pacing and strategy |
+| [case-jayantcreates.md](case-jayantcreates.md) | One account studied closely: a 518,000-view reel and what its other winners share |
 | `measure_pace.py` | Measures how often the picture changes in any reel file |
 
 ## The answer in one line

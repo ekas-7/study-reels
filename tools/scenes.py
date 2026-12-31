@@ -143,8 +143,11 @@ PLACES = {"shop": lambda: ("", shop()), "bedroom": lambda: ("", bedroom()), "pap
 
 # ---------- things on screen ----------
 
-def money(n):
-    return f"${n:,.0f}"
+def money(n, sign="$"):
+    digits = f"{n:.0f}"
+    if sign == "₹" and len(digits) > 3:  # Indian grouping: 12,34,567
+        return sign + re.sub(r"(?<=\d)(?=(\d\d)+$)", ",", digits[:-3]) + "," + digits[-3:]
+    return f"{sign}{n:,.0f}"
 
 
 def fit(text, size, width=830):
@@ -171,7 +174,7 @@ def thing(p, n, r, kit, figures, sounds):
     kind, me, t, js = p["type"], f"#prop-{n}", r["start"], []
     said = lambda word, fallback: round(find_word(r["beat"], word, t - 9, key), 3) if word else round(t + fallback, 3)
     if kind == "headline":
-        body = '<div class="mid">' + "".join(f'<span class="out" style="font-size:{fit(x, 124 if i else 84)}px">{esc(x)}</span>' for i, x in enumerate(split_lines(p["lines"]))) + "</div>"
+        body = '<div class="mid">' + "".join(f'<span class="out" style="font-size:{fit(x + "x" * (sum(map(x.count, "MW")) // 2), 124 if i else 84)}px">{esc(x)}</span>' for i, x in enumerate(split_lines(p["lines"]))) + "</div>"
         if t > 0:  # At 0 it is already there: the first frame is the thumbnail.
             js.append(f'popin("{me} .mid",{t});')
     elif kind == "ticket":
@@ -228,12 +231,12 @@ def thing(p, n, r, kit, figures, sounds):
             if i % 2:
                 sounds.append((at, "tick"))
     elif kind == "count":
-        at, steps = said(p.get("at"), .3), 26
+        at, steps, sign = said(p.get("at"), .3), 26, p.get("sign", "$")
         span = min(1.5, r["end"] - at - .6)
         eased = [1 - (1 - i / steps) ** 3 for i in range(steps + 1)]
         nums = [p["from"] + (p["to"] - p["from"]) * e for e in eased]
         body = (f'<div class="mid"><div class="countlabel out">{esc(p["label"])}</div><div class="count">'
-                + "".join(f'<span class="out" data-n="{i}">{money(x)}</span>' for i, x in enumerate(nums)) + "</div></div>")
+                + "".join(f'<span class="out" data-n="{i}">{money(x, sign)}</span>' for i, x in enumerate(nums)) + "</div></div>")
         js.append(f'flip("{me} .count span",0,{t});')
         for i in range(1, steps + 1):
             js.append(f'flip("{me} .count span",{i},{at + span * i / steps:.3f});')

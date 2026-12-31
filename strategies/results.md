@@ -44,7 +44,7 @@ Views at 15:32 on 31 December 2026.
 - Finance posted 21 reels in about a day. That may have hurt each one.
 - The new look alone isn't enough. The $2 million reel is in the new look and had 12 views on its first afternoon.
 
-**Next test:** five everyday money reels, one a day (`output/everyday-money/`), made with [lessons.md](lessons.md).
+**Next test:** three new formats, one a day (`output/new-formats/`): a chat, a printed receipt and a 100-item timelapse. Compare them with the talking-host reels.
 
 ## Where do people drop off?
 

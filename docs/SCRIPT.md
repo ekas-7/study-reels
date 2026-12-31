@@ -83,7 +83,7 @@ the hook, the main example and the ending, where objects should act out the sent
 | `coins` | `left`, `right`: each `value`, `label`; `scale` of the right one at the word `at`; `first`: size of both before that |
 | `quiz` | `question`, `options` (3), `answer` (0, 1 or 2) |
 | `bars` | `title`, `values`, `first`, `last` |
-| `count` | `label`, `from`, `to`: rolls to the number |
+| `count` | `label`, `from`, `to`: rolls to the number. `sign`: `$` (default) or `₹`, which also groups digits the Indian way (₹12,34,567) |
 | Any card type below | The same fields as the card. Items appear when she says them |
 
 `"places": ["tech", "classroom"]` in the script or a reel sets the places the automatic shots take turns with. Without it they use `paper`.

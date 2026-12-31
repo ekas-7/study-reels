@@ -44,6 +44,7 @@ To see it work without writing anything, run the included example:
 | `./reels make notes` | Gate, voice, build, layout check, render. Add ids (`01 03`) to do only some |
 | `./reels verify notes` | Coverage, plus a transcription of the finished reels compared with the script |
 | `./reels example` | Extract, make and verify the example in `examples/https-notes/` |
+| `./reels rank` | Rank posted reels and say what to do next. Copy [log-template.csv](strategies/log-template.csv) to `output/analytics/log.csv` and fill in your numbers; the rules are in the [growth plan](strategies/growth-plan.md) |
 
 ## Docs
 

@@ -6,13 +6,14 @@
 # ./reels look notes 01               stills of a built reel, to look at before rendering
 # ./reels verify notes                coverage + listen to the finished reels
 # ./reels example                     extract, make and verify examples/https-notes
+# ./reels rank                        rank posted reels from output/analytics/log.csv and say what to do next
 set -e
 cd "$(dirname "$0")"
 PY=.venv/bin/python
 VOICE="$HOME/.claude/annie-desktop/tts/.venv-mlx/bin/python"
 [ -x "$VOICE" ] || VOICE=.venv-voice/bin/python
 HF="$PWD/tools/hf"
-cmd=$1; [ -n "$cmd" ] && shift || { sed -n '2,9s/^# //p' "$0"; exit 1; }
+cmd=$1; [ -n "$cmd" ] && shift || { sed -n '2,10s/^# //p' "$0"; exit 1; }
 
 ids() { $PY -c 'import json,sys; print(*(r["id"] for r in json.load(open(f"work/{sys.argv[1]}/script.json"))["reels"]))' "$1"; }
 
@@ -43,9 +44,10 @@ case $cmd in
     $PY tools/loud.py "$dir/out.mp4"
     mv "$dir/out.mp4" "output/$1/reel-$2.mp4"
     echo "output/$1/reel-$2.mp4" ;;
+  rank)   $PY tools/rank.py "$@" ;;
   example)
     ./reels extract examples/https-notes/https-notes.pdf
     cp examples/https-notes/script.json examples/https-notes/visual.json work/https-notes/
     ./reels make https-notes && ./reels verify https-notes ;;
-  *) sed -n '2,9s/^# //p' "$0"; exit 1 ;;
+  *) sed -n '2,10s/^# //p' "$0"; exit 1 ;;
 esac

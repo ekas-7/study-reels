@@ -67,3 +67,17 @@ Give each point 0, 1 or 2. Make it if it scores 7 or more.
 - **Trading promises.** We explain ideas. We don't tell people what to buy.
 - **Revealing outfits.** They aren't needed: the 913k reel is a girl in a school blazer explaining triangles.
 - Famous characters belong to their publishers. Fan art plus sponsorship is risky. Midori and Hana are ours.
+
+## How often to post
+
+- **One reel a day, 5 days a week, around 7:30 PM India time.**
+- [Buffer](https://buffer.com/resources/how-often-to-post-on-instagram/) studied 2.1 million posts from 102,000 accounts. It calls 3 to 5 posts a week the sweet spot.
+- More posts did not lower reach: accounts posting 10 or more a week got about 24% more reach per post than those posting 1 or 2. Buffer says to go higher only if quality holds.
+- Limits: the data mixes reels, photos and carousels, and doesn't cover many posts in one day.
+- The time is a starting guess. [RecurPost](https://recurpost.com/blog/best-times-to-post-on-instagram/) says 7:30 PM on weekdays for India, but sources disagree. Check our own insights after two weeks.
+
+## Change the format, not only the topic
+
+- Never post two reels in a row with the same layout. A new topic in the same template looks like the same reel.
+- Formats we have: talking hosts, chat, printed receipt, 100-item timelapse.
+- After each format has 3 reels, keep the two with the most shares per view.
